@@ -42,7 +42,9 @@ Obviously, handling that situation in an automated fashion is not very feasible.
 
 <h2><a name="interacting_with_plugins">Interacting with Other Plugins</a></h2>
 
-<p>In-band registration is a feature that should be advertised through <a href="http://xmpp.org/extensions/xep-0030.html">Service Discovery</a>. To do that, we tell the <code>xep_0030</code> plugin to add the <code>"jabber:iq:register"</code> feature. We put this call at the end of the <code>plugin_init</code> method so that we advertise that we can do registrations only after we finish activating the plugin. <b>Note:</b> by adding this call we have introduced a dependency on the XEP-0030 plugin. Be sure to register <code>'xep-0030'</code> before registering <code>'xep-0077'</code></p>
+<p>In-band registration is a feature that should be advertised through <a href="http://xmpp.org/extensions/xep-0030.html">Service Discovery</a>. To do that, we tell the <code>xep_0030</code> plugin to add the <code>"jabber:iq:register"</code> feature. We put this call at the end of the <code>plugin_init</code> method so that we advertise that we can do registrations only after we finish activating the plugin.</p>
+
+<p><b>Note:</b> by adding this call we have introduced a dependency on the XEP-0030 plugin. Be sure to register <code>'xep-0030'</code> before registering <code>'xep-0077'</code></p>
 
 <script src="http://gist.github.com/408212.js?file=xep_0077_2.py"></script>
 
