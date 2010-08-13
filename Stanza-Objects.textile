@@ -22,3 +22,15 @@ sleekxmpp.Presence()</code></p>
   print (msg.keys()) #prints (to, from, type, body, subject, mucroom, mucnick)
   print (msg['body']) # prints the message body
   msg.reply("Thanks for sending me \"%(body)s\"" % msg).send()</code></pre></p>
+
+Common Keys:
+All stanzas have the following keys:
+
+stanza['id'] can by any string, ideally unique
+stanza['type'] values vary by stanza
+stanza['to'] / stanza['from'] may be a JID object or "usernode@serverdomain/resource". Always returns a JID object.
+
+stanza['error']['type']
+stanza['error']['condition']
+stanza['error']['text']
+Custom errors may be added by appending cElement.Element's to stanza['error'].xml
