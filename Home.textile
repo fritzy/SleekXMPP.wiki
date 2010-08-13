@@ -2,6 +2,6 @@
 
 <p>Google Discussion Group: <a href='http://groups.google.com/group/sleekxmpp-discussion?pli=1'>sleekxmpp-discussion</a>
 
-	<p>SleekXMPP is featured in O&#8217;Reilly&#8217;s <i><a href="http://www.amazon.com/XMPP-Definitive-Real-Time-Applications-Technologies/dp/059652126X"><span class="caps">XMPP</span>: The Definitive Guide</i></a> (by <a href="http://stpeter.im">Peter Saint-Andre</a>, <a href="http://kismith.co.uk">Kevin Smith</a>, <a href="http://el-tramo.be/">Remko Tronçon</a>) for all of the code examples.</p>
+	<p>SleekXMPP is featured in O&#8217;Reilly&#8217;s <i><a href="http://www.amazon.com/XMPP-Definitive-Real-Time-Applications-Technologies/dp/059652126X"><span class="caps">XMPP</span>: The Definitive Guide</i></a> (by <a href="http://stpeter.im">Peter Saint-Andre</a>, <a href="http://kismith.co.uk">Kevin Smith</a>, <a href="http://el-tramo.be/">Remko Tronçon</a>) for all of the code examples.  As SleekXMPP's API has had some major revisions since 0.2.1 as featured in the book, please read the [[XMPP: The Definitive Guide]] transition docs.</p>
 
 	<p>Please read the [[Developer Docs]]</p>
