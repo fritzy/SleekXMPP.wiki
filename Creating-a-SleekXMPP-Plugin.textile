@@ -1,0 +1,229 @@
+<h4>Contents:</h4>
+<ul>
+  <li><a href="#first_steps">First Steps</a></li>
+  <li><a href="#interacting_with_plugins">Interacting with Other Plugins</a></li>
+  <li><a href="#create_stanza_objects">Creating Custom Stanza Objects</a></li>
+  <li><a href="#extracting_stanzas">Extracting Stanzas from the XML Stream</a></li>
+
+  <li><a href="#incoming_stanzas">Handling Incoming Stanzas and Triggering Events</a></li>
+  <li><a href="#example_component">Example Component Using the XEP-0077 Plugin</a></li>
+  <li><a href="#source">Complete Source Code for XEP-0077 Plugin</a></li>
+</ul>
+
+<p>One of the goals of SleekXMPP is to provide support for every <a href="http://xmpp.org/extensions/">XEP</a>. To do this, SleekXMPP has a plugin mechanism for adding the functionalities required by each XEP. But even though plugins were made to quickly implement and prototype the official XMPP extensions, there is no reason you can't create your own plugin to implement your own custom XMPP-based protocol.</p>
+
+<p>This guide will help walk you through the steps to implement a rudimentary version of <a href="http://xmpp.org/extensions/xep-0077.html">XEP-0077, In-Band Registration</a>. In-band registration was implemented in example 14-6 (page 223) of <a href="http://oreilly.com/catalog/9780596521271">XMPP: The Definitive Guide</a> because there was no SleekXMPP plugin for XEP-0077 at the time of writing. We will partially fix that issue here by turning the example implementation from <i>XMPP: The Definitive Guide</i> into a plugin.</p>
+
+<h4>Note on a Full Client Side XEP-0077 Implementation</h4>
+<p>Note, however, that creating a full, robust implementation of XEP-0077 is not possible in an automatable sense. The specification states that it is acceptable for a registration form to contain only an instruction field that directs the user to continue registration via some other method. Thus, it is possible for the following to occur:</p>
+<pre><code><iq type='result' id='reg1'>
+  <query xmlns='jabber:iq:register'>
+    <instructions>
+      Please mail your desired username and password 
+      in a self-addressed, stamped envelope to:
+
+        Weird In-Band Registrations
+        221B Baker St
+        London
+    </instructions>
+  </query>
+</iq></code></pre>
+Obviously, handling that situation in an automated fashion is not very feasible.
+
+
+<h2><a name="first_steps">First Steps</a></h3>
+<p>Every plugin inherits from the class <a href="http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/base.py"><code>base.base_plugin</code></a>, and must include a <code>plugin_init</code> method. Also, plugins must be placed in the plugins directory <code>sleekxmpp/plugins</code> to be loaded.</p>
+
+<p>Now, we can open our favorite text editors and create <code>xep_0077.py</code> in <code>SleekXMPP/sleekxmpp/plugins</code>. We want to do some basic house-keeping and declare the name and description of the XEP we are implementing. If you are creating your own custom plugin, you don't need to include the <code>xep</code> attribute.</p>
+
+<script src="http://gist.github.com/408190.js?file=Create+SleekXMPP+Plugin%3A+Example+1"></script>
+
+<p>Now that we have a basic plugin, we need to edit <code>sleekxmpp/plugins/__init__.py</code> to include our new plugin by adding <code>'xep_0077'</code> to the <code>__all__</code> declaration.</p>
+
+<h2><a name="interacting_with_plugins">Interacting with Other Plugins</a></h2>
+
+<p>In-band registration is a feature that should be advertised through <a href="http://xmpp.org/extensions/xep-0030.html">Service Discovery</a>. To do that, we tell the <code>xep_0030</code> plugin to add the <code>"jabber:iq:register"</code> feature. We put this call at the end of the <code>plugin_init</code> method so that we only advertise that we can do registrations only after we finish activating the plugin. <b>Note:</b> by adding this call we have introduced a dependency on the XEP-0030 plugin. Be sure to register <code>'xep-0030'</code> before registering <code>'xep-0077'</code></p>
+
+<script src="http://gist.github.com/408212.js?file=xep_0077_2.py"></script>
+
+<h2><a name="create_stanza_objects">Creating Custom Stanza Objects</a></h2>
+<p>Now, the IQ stanzas needed to implement our version of XEP-0077 are not very complex, and we could just interact with the XML objects directly just like in the <i>XMPP: The Definitive Guide</i> example. However, creating custom stanza objects is good practice.</p>
+
+<p>We will create a new <code>Registration</code> stanza. Following the <i>XMPP: The Definitive Guide</i> example, we will add support for a username and password field. We also need two flags: <code>registered</code> and <code>remove</code>. The <code>registered</code> flag is sent when an already registered user attempts to register, along with their registration data. The <code>remove</code> flag is a request to unregister a user's account.</p>
+
+<p>Adding additional <a href="http://xmpp.org/extensions/xep-0077.html#registrar-formtypes-register">fields specified in XEP-0077</a> will not be difficult and is left as an exercise for the reader.</p>
+
+<p>Our <code>Registration</code> class needs to start with a few descriptions of its behaviour:</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+  <tr>
+    <th>Attribute</th>
+
+    <th>Purpose</th>
+  </tr>
+  <tr>
+    <td><code>namespace</code></td>
+    <td>The namespace our stanza object lives in. In this case, <code>"jabber:iq:register"</code></td>
+  </tr>
+  <tr>
+
+    <td><code>name</code></td>
+    <td>The name of the root XML element. In this case, the <code>query</code> element.</td>
+  </tr>
+  <tr>
+    <td><code>plugin_attrib</code></td>
+    <td>The name to access this type of stanza. In particular, given a registration stanza, the <code>Registration</code> object can be found using: <code>iq_object['register']</code>.</td>
+
+  </tr>
+  <tr>
+    <td><code>interfaces</code></td>
+    <td>
+      A list of dictionary-like keys that can be used with the stanza object. When using <code>"key"</code>, if there exists a method of the form <code>getKey</code> or <code>setKey</code> (depending on context) then the result of calling that method will be returned. Thus, referencing <code>iq_object['register']['username']</code> will execute <code>getUsername</code> and return the value in the <code>username</code> element of the query.
+    </td>
+
+  </tr>
+  <tr>
+    <td><code>sub_interfaces</code></td>
+    <td>Similar to <code>interfaces</code>, but these keys map to the text of any subelements of the stanza's main element.</td>
+  </tr>
+</table>
+
+<script src="http://gist.github.com/408308.js"></script>
+
+<p>The method <code>self._getSubText</code> is provided by <code>ElementBase</code> and simply extracts the text from a subelement. The new <code>self._setItem</code> method first attempts to remove any matching XML entry (using <code>self._delItem</code>) and then creates a new XML element to append to the registration query.</p>
+
+<h2><a name="extracting_stanzas">Extracting Stanzas from the XML Stream</a></h2>
+
+<p>Now that we have a custom stanza object, we need to be able to detect when we receive one. To do this, we register a stream handler that will pattern match stanzas off of the XML stream against our stanza object's element name and namespace. To do so, we need to create a <code>Callback</code> object which contains an XML fragment that can identify our stanza type. We can add this handler registration to our <code>plugin_init</code> method.</p>
+
+<p>Also, we need to associate our <code>Registration</code> class with IQ stanzas; that requires the use of <code>self.xmpp.stanzaPlugin</code> which takes the class of a parent stanza type followed by the substanza type. In our case, the parent stanza is an IQ stanza, and the substanza is our registration query.</p>
+
+<p>The <code>__handleRegistration</code> method referenced in the callback will be our handler function to process registration requests.</p>
+
+<script src="http://gist.github.com/408518.js"></script>
+
+
+<h2><a name="incoming_stanzas">Handling Incoming Stanzas and Triggering Events</a></h2>
+<p>There are six situations that we need to handle to finish our implementation of XEP-0077.</p>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+  <tr>
+
+    <th>Condition</th>
+    <th>Response</th>
+  </tr>
+  <tr>
+    <td>Registration Form Request from a New User</td>
+    <td>
+<pre><code><iq type="result">
+ <query xmlns="jabber:iq:register">
+
+  <username />
+  <password />
+ </query>
+</iq></code></pre>
+    </td>
+  </tr>
+  <tr>
+   <td>Registration Form Request from an Existing User</td>
+   <td>
+
+<pre><code><iq type="result">
+ <query xmlns="jabber:iq:register">
+  <registered />
+  <username>Foo</username>
+  <password>hunter2</password>
+ </query>
+</iq></code></pre>
+   </td>
+  </tr>
+
+  <tr>
+    <td>Unregister Account</td>
+    <td>
+<pre><code><iq type="result">
+ <query xmlns="jabber:iq:register" />
+</iq></code></pre>
+    </td>
+  </tr>
+  <tr>
+
+    <td>Incomplete Registration</td>
+    <td>
+<pre><code><iq type="error">
+ <query xmlns="jabber:iq:register">
+  <username>Foo</username>
+ </query>
+ <error code="406" type="modify">
+  <not-acceptable xmlns="urn:ietf:params:xml:ns:xmpp-stanzas" />
+
+ </error>
+</iq></code></pre>
+    </td>
+  </tr>
+  <tr>
+    <td>Conflicting Registrations</td>
+    <td>
+<pre><code><iq type="error">
+ <query xmlns="jabber:iq:register">
+
+  <username>Foo</username>
+  <password>hunter2</password>
+ </query>
+ <error code="409" type="cancel">
+  <conflict xmlns="urn:ietf:params:xml:ns:xmpp-stanzas" />
+ </error>
+</iq></code></pre>
+    </td>
+
+  </tr>
+  <tr>
+    <td>Successful Registration</td>
+    <td>
+<pre><code><iq type="result">
+ <query xmlns="jabber:iq:register" />
+</iq></code></pre>
+    </td>
+  </tr>
+
+</table>
+
+<h3><a name="cases_1_2">Cases 1 and 2: Registration Requests</a></h3>
+<p>Responding to registration requests depends on if the requesting user already has an account. If there is an account, the response should include the <code>registered</code> flag and the user's current registration information. Otherwise, we just send the fields for our registration form.</p>
+
+<p>We will handle both cases by creating a <code>sendRegistrationForm</code> method that will create either an empty of full form depending on if we provide it with user data. Since we need to know which form fields to include (especially if we add support for the other fields specified in XEP-0077), we will also create a method <code>setForm</code> which will take the names of the fields we wish to include.</p>
+
+<script src="http://gist.github.com/409622.js"></script>
+
+<p>Note how we are able to access our <code>Registration</code> stanza object with <code>iq['register']</code>.</p>
+
+<h4><a name="backend">A User Backend</a></h4>
+<p>You might have noticed the reference to <code>self.backend</code>, which is an object that abstracts away storing and retrieving user information. Since it is not much more than a dictionary, we will leave the implementation details to the final, full source code example.</p>
+
+<h3><a name="case_3">Case 3: Unregister an Account</a></h3>
+<p>The next simplest case to consider is responding to a request to remove an account. If we receive a <code>remove</code> flag, we instruct the backend to remove the user's account. Since your application may need to know about when users are registered or unregistered, we trigger an event using <code>self.xmpp.event('unregister_user', iq)</code>. See the component examples below for how to respond to that event.</p>
+
+<script src="http://gist.github.com/409627.js"></script>
+
+<h3><a name="case_4">Case 4: Incomplete Registration</a></h3>
+<p>For the next case we need to check the user's registration to ensure it has all of the fields we wanted. The simple option that we will use it to loop over the field names and check each one; however, this means that all fields we send to the user are required. Adding optional fields is left to the reader.</p>
+
+<p>Since we have received an incomplete form, we need to send an error message back to the user. Since we have to send a few different types of errors, we will create a <code>_sendError</code> method that will add the appropriate <code>error</code> element to the IQ reply.</p>
+
+<script src="http://gist.github.com/409632.js"></script>
+
+<h3><a name="cases_5_6">Cases 5 and 6: Conflicting and Successful Registration</a></h3>
+
+<p>We are down to the final decision on if we have a successful registration. We send the user's data to the backend with the <code>self.backend.register</code> method. If it returns <code>True</code>, then registration has been successful. Otherwise, there has been a conflict with usernames and registration has failed. Like with unregistering an account, we trigger an event indicating that a user has been registered by using <code>self.xmpp.event('registered_user', iq)</code>. See the component examples below for how to respond to this event.</p>
+
+<script src="http://gist.github.com/409649.js"></script>
+
+<h2><a name="example_component">Example Component Using the XEP-0077 Plugin</a></h2>
+<p>Alright, the moment we've been working towards - actually using our plugin to simplify our other applications. Here is a simple component that simply manages user registrations and sends the user a welcoming message when they register, and a farewell message when they delete their account.</p>
+<p>Note that we have to register the <code>'xep_0030'</code> plugin first, and that we specified the form fields we wish to use with <code>self.xmpp.plugin['xep_0077'].setForm('username', 'password')</code>.</p>
+<script src="http://gist.github.com/409658.js"></script>
+
+<p><b>Congratulations!</b> We now have a basic, functioning implementation of XEP-0077.</p>
+
+<h2><a name="source">Complete Source Code for XEP-0077 Plugin</a></h2>
+<p>Here is a copy of a more complete implementation of the plugin we created, but with some additional registration fields implemented.</p>
+
+<script src="http://gist.github.com/409663.js"></script>
