@@ -206,9 +206,9 @@ Obviously, handling that situation in an automated fashion is not very feasible.
 <script src="http://gist.github.com/409627.js"></script>
 
 <h3><a name="case_4">Case 4: Incomplete Registration</a></h3>
-<p>For the next case we need to check the user's registration to ensure it has all of the fields we wanted. The simple option that we will use it to loop over the field names and check each one; however, this means that all fields we send to the user are required. Adding optional fields is left to the reader.</p>
+<p>For the next case we need to check the user's registration to ensure it has all of the fields we wanted. The simple option that we will use is to loop over the field names and check each one; however, this means that all fields we send to the user are required. Adding optional fields is left to the reader.</p>
 
-<p>Since we have received an incomplete form, we need to send an error message back to the user. Since we have to send a few different types of errors, we will create a <code>_sendError</code> method that will add the appropriate <code>error</code> element to the IQ reply.</p>
+<p>Since we have received an incomplete form, we need to send an error message back to the user. We have to send a few different types of errors, so we will also create a <code>_sendError</code> method that will add the appropriate <code>error</code> element to the IQ reply.</p>
 
 <script src="http://gist.github.com/409632.js"></script>
 
