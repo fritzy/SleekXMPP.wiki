@@ -6,11 +6,6 @@
  
 <p>What follows is a walkthrough of <i>The Definitive Guide</i> highlighting the changes needed to make the code examples work with version 1.0 of SleekXMPP.</p> 
  
-<h4>TODO:</h4> 
-<ul> 
-  <li>The last two CheshiR examples.</li> 
-  <li>Fork the official code examples repo, make the needed changes for 1.0, and link to it. (Already have a repo started at <a href="http://github.com/legastero/xmpp-tdg">http://github.com/legastero/xmpp-tdg</a>)</li> 
-</ul> 
  
 <h2>Example 2-2. Implementation of a basic bot that echoes all incoming messages back to its sender. (Page 26)</h2> 
  
