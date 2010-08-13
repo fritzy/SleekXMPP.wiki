@@ -18,7 +18,6 @@
 <p>Working with service discovery is about creating and querying these nodes. According to XEP-0030, a node may contain three types of information: identities, features, and items. (Further, extensible, information types are defined in <a href="http://xmpp.org/extensions/xep-0128.html">XEP-0128</a>, but they are not yet implemented by SleekXMPP.) SleekXMPP provides methods to configure each of these node attributes.</p>
 
 <h2><a name="configuration">Configuring Service Discovery</a></h2>
-<p>Once a node has been configured, whenever the agent receives a service discovery query, it will attempt to respond with the configured information. However, this behavior can be overridden. See <a href="#dynamic">Dynamic Responses</a> for examples. We have been discussing service discovery in terms of queries to nodes, but it is possible for queries to be sent to just a plain JID. For that case, SleekXMPP reserves a node named <code>main</code> that is used whenever information is either added or requested without specifying a node.</p>
 
 <h3>Creating Nodes</h3>
 <p>The first step in configuring a disco node is to create one. Doing so can be done in two ways. The first is to explicitly create a new node as so:</p>
@@ -45,6 +44,9 @@
 
 <h3>Adding Items</h3>
 <script src="http://gist.github.com/423077.js"></script>
+
+<h3>Default Configuration Behavior</h3>
+<p>Once a node has been configured, whenever the agent receives a service discovery query, it will attempt to respond with the configured information. However, this behavior can be overridden. See <a href="#dynamic">Dynamic Responses</a> for examples. While we have been discussing service discovery in terms of queries to nodes, it is possible for queries to be sent to just a plain JID. For that case, SleekXMPP reserves a node named <code>main</code> that is used whenever information is either added or requested without specifying a node.</p>
 
 <h2><a name="basic">Basic Usage</a></h2>
 <p>Creating and configuring nodes is only half of the process of using service discovery. The second half is actually retrieving this information from other XMPP agents. There are two types of <code>iq</code> queries that will be used. Both use a <code><query /></code> element, but the namespaces are different. The first is <code>disco#info</code> which is used to find both identities and features. The other is <code>disco#items</code> and is used to retrieve items from a node.</p>
