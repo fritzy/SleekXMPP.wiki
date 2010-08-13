@@ -20,5 +20,5 @@ sleekxmpp.Presence()</code></p>
 	<p>Here is an example:<br />
 <pre><code>def handleMessage(self, msg):
   print (msg.keys()) #prints (to, from, type, body, subject, mucroom, mucnick)
-  print (msg[&#39;body&#39;]) # prints the message body
+  print (msg['body']) # prints the message body
   msg.reply("Thanks for sending me \"%(body)s\"" % msg).send()</code></pre></p>
