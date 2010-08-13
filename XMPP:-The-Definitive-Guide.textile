@@ -20,7 +20,7 @@
 <pre><code>def handleIncomingMessage(self, message):
     self.xmpp.sendMessage(message["from"], message["body"])
 </code></pre> 
-<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/EchoBot/EchoBot.py">View Full File</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/EchoBot/EchoBot.py">See the original code</a></p> 
+<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/EchoBot/EchoBot.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/EchoBot/EchoBot.py">See the original code</a></p> 
  
  
 <h2>Example 14-1. CheshiR IM bot implementation. (Page 215)</h2> 
@@ -49,7 +49,7 @@ def handleMessageAddedToBackend(self, message):
     for subscriberJID in self.backend.getSubscriberJIDs(message.user):
       self.xmpp.sendMessage(subscriberJID, body, mhtml=htmlBody)
 </code></pre> 
-<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/Bot.py">View Full File</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/Bot.py">See the original code</a></p> 
+<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/Bot.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/Bot.py">See the original code</a></p> 
  
  
 <h2>Example 14-3. Configurable CheshiR IM bot implementation. (Page 217)</h2> 
@@ -73,21 +73,20 @@ def handleIncomingXMPPPresence(self, event):
       if self.backend.getShouldMonitorPresenceFromUser(user):
         self.handleIncomingXMPPEvent(event)
 </code></pre> 
-<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/ConfigurableBot.py">View Full File</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/ConfigurableBot.py">See the original code</a></p> 
+<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/ConfigurableBot.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/ConfigurableBot.py">See the original code</a></p> 
  
  
 <h2>Example 14-4. CheshiR IM server component implementation. (Page 220)</h2> 
 <i>Since the CheshiR examples build on each other, see previous sections for corrections to code that is not marked as new in the book example.</i> 
 <p>Like several previous examples, a needed change is to replace <code>subscription["from"]</code> with <code>subscription["from"].jid</code> because the <code>BaseXMPP</code> method <code>makePresence</code> requires the JID to be a string.</p> 
  
-<p>A correction needs to be made in <code>handleXMPPPresenceProbe</code> because a line was left out of the original implementation; the variable <code>user</code> is undefined. The same method of getting the user from <code>handleIncomingXMPPEvent</code> can be used.</p> 
+<p>A correction needs to be made in <code>handleXMPPPresenceProbe</code> because a line was left out of the original implementation; the variable <code>user</code> is undefined. The JID of the user can be extracted from the presence stanza's <code>from</code> attribute.</p> 
  
 <p>Since this implementation of CheshiR uses an XMPP component, it must include a <code>from</code> attribute in all messages that it sends. Adding the <code>from</code> attribute is done by including <code>mfrom=self.xmpp.jid</code> in calls to <code>self.xmpp.sendMessage</code>.</p> 
  
 <h3>Updated Code</h3> 
 <pre><code>  def handleXMPPPresenceProbe(self, event):
-    user = self.backend.getJIDForUser(event["from"].jid)
-    self.xmpp.sendPresence(pto = user)
+    self.xmpp.sendPresence(pto = event["from"])
  
   def handleXMPPPresenceSubscription(self, subscription):
     if subscription["type"] == "subscribe":
@@ -102,7 +101,7 @@ def handleIncomingXMPPPresence(self, event):
       print subscriberJID, body
       self.xmpp.sendMessage(subscriberJID, body, mfrom=self.xmpp.jid)
 </code></pre> 
-<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/SimpleComponent.py">View Full File</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/SimpleComponent.py">See the original code</a></p> 
+<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/SimpleComponent.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/SimpleComponent.py">See the original code</a></p> 
  
 <h2>Example 14-6. CheshiR IM server component with in-band registration support. (Page 223)</h2> 
 <i>Since the CheshiR examples build on each other, see previous sections for corrections to code that is not marked as new in the book example.</i> 
