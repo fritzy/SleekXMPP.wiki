@@ -12,9 +12,7 @@
 <p>The echo bot example requires a change to the <code>handleIncomingMessage</code> method to reflect the use of the Message stanza object. The <code>"jid"</code> field of the message object should now be <code>"from"</code> to match the <code>from</code> attribute of the actual XML message stanza. Likewise, <code>"message"</code> changes to <code>"body"</code> to match the <code>body</code> element of the message stanza.</p> 
  
 <h3>Updated Code</h3> 
-<pre><code>def handleIncomingMessage(self, message):
-    self.xmpp.sendMessage(message["from"], message["body"])
-</code></pre> 
+<script src="http://gist.github.com/410058.js"></script>
 <p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/EchoBot/EchoBot.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/EchoBot/EchoBot.py">See the original code</a></p> 
  
  
