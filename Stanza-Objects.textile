@@ -1,0 +1,24 @@
+	<p>In <span class="caps">XMPP</span>, data is sent over an <span class="caps">XML</span> Stream.  Any direct child to the root stream element in an <span class="caps">XML</span> Stream are called stanzas.  In the jabber:client namespace (the main one used in <span class="caps">XMPP</span>), we have 3 stanzas:
+	<ul>
+		<li>&lt;message /&gt;</li>
+		<li>&lt;presence /&gt;</li>
+		<li>&lt;iq /&gt;</li>
+	</ul></p>
+
+	<p>In SleekXMPP we have classes (aka stanza objects) for these 3 that you can look at in <a href="http://github.com/fritzy/SleekXMPP/tree/master/sleekxmpp/stanza/">sleekxmpp/stanza/message.py</a> etc.</p>
+
+	<p>A SleekXMPP connection instance has methods that return initialized stanzas:</p>
+
+	<p><code>sleekxmpp.Iq()
+sleekxmpp.Message()
+sleekxmpp.Presence()</code></p>
+
+	<p>You&#8217;ll also receive these stanza objects in your [[Event Handlers]].</p>
+
+	<p>Stanza objects are <span class="caps">XML</span> cElementTree accessors, in essence, similar in style to <a href="http://github.com/sprsquish/blather">Blather&#8217;s.</a> except that SleekXMPP uses keys.</p>
+
+	<p>Here is an example:<br />
+<code>def handleMessage(self, msg):</code><br />
+<code>  print (msg.keys()) #prints (to, from, type, body, subject, mucroom, mucnick)</code><br />
+<code>  print (msg[&#39;body&#39;]) # prints the message body</code><br />
+<code>  msg.reply(&#34;Thanks for sending me \&#34;%(body)s\&#34;&#34; % msg).send()</code></p>
