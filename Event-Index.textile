@@ -62,6 +62,48 @@
         <p>Note that if the values <code>xmpp.auto_authorize</code> and <code>xmpp.auto_subscribe</code> are set to <code>True</code> or <code>False</code>, and not <code>None</code>, then SleekXMPP will either accept or reject all subscription requests before your event handlers are called. Set these values to <code>None</code> if you wish to make more complex subscription decisions.</p>
       </td>
     </tr>
+    <tr>
+      <td><b>disco_info</b></td>
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">DiscoInfo</a></td>
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">XEP-0030</a></td>
+      <td>
+	<p><b>Note:</b> In development.</p>
+
+	<p>Triggered whenever a <code>disco#info</code> result stanza is received.</p>
+      </td>
+    </tr>
+    <tr>
+      <td><b>disco_info_request</b></td>
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">DiscoInfo</a></td>
+
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">XEP-0030</a></td>
+      <td>
+	<p><b>Note:</b> In development.</p>
+	<p>Notice that a <code>disco#info</code> query has been received and a response is needed. The <code>xep_0030</code> plugin already handles this event, but that handler will not run if you register your own handler. See the <a href="http://wiki.github.com/fritzy/SleekXMPP/xep-0030-working-with-service-discovery">XEP-0030 docs</a> for more information.</p>
+
+      </td>
+    </tr>
+    <tr>
+      <td><b>disco_items</b></td>
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">DiscoItems</a></td>
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">XEP-0030</a></td>
+      <td>
+
+	<p><b>Note:</b> In development.</p>
+	<p>Triggered whenever a <code>disco#items</code> result stanza is received.</p>
+      </td>
+    </tr>
+    <tr>
+
+      <td><b>disco_items_request</b></td>
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">DiscoItems</a></td>
+      <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">XEP-0030</a></td>
+      <td>
+	<p><b>Note:</b> In development.</p>
+	<p>Notice that a <code>disco#items</code> query has been received and a response is needed. The <code>xep_0030</code> plugin already handles this event, but that handler will not run if you register your own handler. See the <a href="http://wiki.github.com/fritzy/SleekXMPP/xep-0030-working-with-service-discovery">XEP-0030 docs</a> for more information.</p>
+
+      </td>
+    </tr>
 
     <tr>
       <td><b>disconnected</b></td>
