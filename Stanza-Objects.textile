@@ -107,7 +107,7 @@
     <td>
       <p>A list of dictionary-like keys that can be used with the stanza object. When using <code>"key"</code>, if there exists a method of the form <code>getKey</code>, <code>setKey</code>, or<code>delKey</code> (depending on context) then the result of calling that method will be returned. Otherwise, the value of the attribute <code>key</code> of the main stanza element is returned if one exists.</p>
 
-     <p><b>Note:</b> The accessor methods currently use title case, and not camel case. Thus if you need to access an item named <code>"methodName"</code> you will need to use <code>getMethodname</code>. This naming convention might change to full camel case in a future version of SleekXMPP.</p>
+     <p><b>Note:</b> The accessor methods currently use title case, and not camel case. Thus if you need to access an item named <code>"methodName"</code> you will need to use <code>getMethodname</code>.</p>
     </td>
   </tr>
   <tr>
