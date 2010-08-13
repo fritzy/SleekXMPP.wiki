@@ -141,6 +141,6 @@
 
 <p>The <code>'substanzas'</code> key returns all substanzas created from the classes in <code>subitem</code>. Thus for a task object <code>task</code>, <code>task['substanzas']</code> will be a list of <code>Param</code> objects.</p>
 
-<p><b>Note:</b> The final step is to associate the <code><task /></code> stanza with <code><iq /></code> stanzas. Given a SleekXMPP object <code>xmpp</code>, we can do this by calling <code>xmpp.stanzaPlugin(Iq, Task)</code>. See [[Event Handlers]] for an example of how to listen for and respond to your new stanzas.</p>
+<p><b>Note:</b> The final step is to associate the <code><task /></code> stanza with <code><iq /></code> stanzas. Given a SleekXMPP object <code>xmpp</code>, we can do this by calling <code>registerStanzaPlugin(Iq, Task)</code>. See [[Event Handlers]] for an example of how to listen for and respond to your new stanzas.</p>
 
 <p><b>Congratulations!</b> You now have a pair of stanza objects to use. See [[Creating a SleekXMPP Plugin]] for further examples on extending SleekXMPP's functionality.</p>
