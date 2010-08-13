@@ -18,7 +18,7 @@ sleekxmpp.Presence()</code></p>
 	<p>Stanza objects are <span class="caps">XML</span> cElementTree accessors, in essence, similar in style to <a href="http://github.com/sprsquish/blather">Blather&#8217;s.</a> except that SleekXMPP uses keys.</p>
 
 	<p>Here is an example:<br />
-<code>def handleMessage(self, msg):</code><br />
-<code>  print (msg.keys()) #prints (to, from, type, body, subject, mucroom, mucnick)</code><br />
-<code>  print (msg[&#39;body&#39;]) # prints the message body</code><br />
-<code>  msg.reply(&#34;Thanks for sending me \&#34;%(body)s\&#34;&#34; % msg).send()</code></p>
+<pre><code>def handleMessage(self, msg):
+  print (msg.keys()) #prints (to, from, type, body, subject, mucroom, mucnick)
+  print (msg[&#39;body&#39;]) # prints the message body
+  msg.reply("Thanks for sending me \"%(body)s\"" % msg).send()</code></pre></p>
