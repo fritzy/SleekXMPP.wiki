@@ -1,0 +1,174 @@
+<h2>Creating</h2>
+<p>Creating and sending presence stanzas can be done in four ways:</p>
+<ul>
+  <li><code>xmpp.Presence()</code></li>
+  <li><code>xmpp.makePresence()</code></li>
+  <li><code>xmpp.sendPresence()</code></li>
+  <li><code>xmpp.sendPresenceSubscription()</code></li>
+
+</ul>
+<p>The first option is simply a plain presence stanza object. Any additional information such as the <code>from</code> attribute or <code>status</code> element will need to be added using the interfaces described below.</p>
+
+<p>The <code>makePresence</code> method accepts keyword parameters that match the stanza object's interface, except that they are prefixed with a <code>p</code>. For example, to create a presence stanza from <code>aclice@wonderland.lit</code> with a status of <code>"Curiouser and curiouser!"</code> and a show type of <code>'xa'</code> the following would be used:</p>
+
+<script src="http://gist.github.com/441521.js"></script>
+
+<p>The <code>sendPresence</code> method accepts the same keyword arguments as <code>makePresence</code> and also queues the stanza to be sent to the XMPP server for broadcasting.</p>
+
+<p>Unlike <code>sendPresence</code>, <code>sendPresenceSubscription</code> does not mirror the keyword parameters of <code>makePresence</code>. Instead, only <code>pfrom</code>, <code>pto</code>, <code>ptype</code>, and <code>pnick</code> are accepted. The <code>pnick</code> option allows for adding an optional <code>nick</code> element to the presence in accordance with <a href="http://xmpp.org/extensions/xep-0172.html">XEP-0172</a>.</p>
+
+<h2>Using Presence Stanzas</h2>
+<h3>Subscription Management</h3>
+<p>Adding or removing a subscription is typically a four-step process:</p>
+<ol>
+  <li>Send a presence stanza with type <code>'subscribe'</code> or <code>'unsubscribe'</code></li>
+  <li>Receive a presence stanza of type <code>'subscribed'</code> or <code>'unsubscribed'</code></li>
+
+  <li>Receive a presence stanza of type <code>'subscribe'</code> or <code>'unsubscribe'</code></li>
+  <li>Send a presence stanza of type <code>'subscribed'</code> or <code>'unsubscribed'</code></li>
+</ol>
+<p>If your program will be accepting subscriptions instead of initiating them, reverse the send and receive steps above.</p>
+
+<p>Sending and replying to a presence subscription can be done using <code>xmpp.sendPresence</code> or <code>xmpp.sendPresenceSubscription</code>. In both cases, the <code>ptype</code> keyword parameter must be set. If adding a <code>nick</code> element to the subscription request is desired, <code>xmpp.sendPresenceSubscription</code> must be used.</p>
+
+<script src="http://gist.github.com/442537.js"></script>
+
+<h4>Automatic Subscription Management</h4>
+<p>SleekXMPP already provides basic subscription management, but the automatic handling is to either accept or reject all subscription requests.</p>
+
+<p>The value <code>xmpp.auto_authorize</code> controls how the agent responds to a <code>'subscribe'</code> request. If <code>True</code>, then a <code>'subscribed'</code> response will be sent. If <code>False</code>, then an <code>'unsubscribed'</code> response will be sent to decline the subscription. Setting <code>xmpp.auto_authorize</code> to <code>None</code> will disable automatic management.</p>
+
+<p>The value <code>xmpp.auto_subscribe</code> is used when <code>xmpp.auto_authorize</code> is set to <code>True</code>. If <code>xmpp.auto_subscribe</code> is <code>True</code> then a <code>'subscribe'</code> request will be sent after accepting a subscription request.</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+  <tr>
+    <th>Desired Result:</th>
+    <th>Code:</th>
+  </tr>
+  <tr>
+    <td>Accept and create bidirectional subscription requests.</td>
+
+    <td><pre><code>xmpp.auto_authorize=True
+xmpp.auto_subscribe=True</code></pre></td>
+  </tr>
+  <tr>
+    <td>Accept only one-directional subscription requests.</td>
+    <td><pre><code>xmpp.auto_authorize=True
+xmpp.auto_subscribe=False</code></pre></td>
+  </tr>
+  <tr>
+
+    <td>Decline all subscription requests.</td>
+    <td><pre><code>xmpp.auto_authorize=False</code></pre></td>
+  </tr>
+  <tr>
+    <td>Use a custom subscription policy.</td>
+    <td><pre><code>xmpp.auto_authorize=None</code></pre></td>
+  </tr>
+
+</table>
+
+<h4>Custom Subscription Management</h4>
+<p>To create custom subscription management, the events <code>'presence_subscribe'</code>, <code>'presence_subscribed'</code>, <code>'presence_unsubscribe'</code>, and <code>'presence_unsubscribed'</code> must be listened for by event handlers.</p>
+
+<p><b>Note:</b> If your application will both send and receive subscription requests, you will need to keep a roster data structure that knows the status of all pending requests (the ClientXMPP implementation has such a roster object, but ComponentXMPP does not). Otherwise, you can create an infinite loop of two bots subscribing to the other's presence. If you only test with a human-facing client, most client programs will detect that situation and stop the cycle without reporting an error to you.</p>
+
+<p>As an example, here is a sample snippet for custom subscription handling. However, note that if you are using a server component, it is a good idea to also set the <code>pfrom</code> parameter when sending presence subscriptions. Doing so allows you to support different subscription states for different JIDs for the component, such as <code>user1@component.example.com</code> and <code>user2@component.example.com</code>.</p>
+<script src="http://gist.github.com/442583.js"></script> 
+
+<h3>Presence Probes</h3>
+<p>Presence probes (presence stanzas with a type of <code>'probe'</code>) are used to discover the status of other XMPP agents. When a presence probe is received, a presence stanza should be sent in reply that contains the agent's current state. Some XMPP servers use presence probes to generate the initial burst of presence stanzas to populate the roster when an agent connects.</p>
+
+<p>Using presence probes can be done in two ways, either as a recipient or as a sender of the probes. Receiving and handling a probe is done by listening for the <code>'presence_probe'</code> event, as so:</p>
+<script src="http://gist.github.com/442194.js"></script>
+<p>It is a good idea for server components to respond to presence probes since the main XMPP server will usually not respond on its behalf.</p>
+
+<p>Sending a presence probe can be done at any time. It can be especially useful for XMPP components that require some form of registration before interacting with other agents. If a client already has the component in its roster, then the component can receive a presence stanza before registration takes place, and then not receive a presence stanza after registration. By sending a presence probe after a client registers, the server component can be sure to get a new presence update once registration is completed.</p>
+<p>Issuing a presence probe is done like so:</p>
+<script src="http://gist.github.com/442200.js"></script>
+
+<h2>Interface</h2>
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+  <tr>
+    <th>Name:</th>
+    <th>Purpose:</th>
+  </tr>
+  <tr>
+    <td><code>presence['from']</code></td>
+
+    <td>Standard stanza interface. The JID of the presence stanza's sender.</td>
+  </tr>
+  <tr>
+    <td><code>presence['id']</code></td>
+    <td>Standard stanza interface. An <code>'id'</code> value may be used to track and associate series of stanzas.</td>
+  </tr>
+
+  <tr>
+    <td><code>presence['priority']</code></td>
+    <td>A number greater than or equal to zero. Most XMPP servers will route messages to connections with the highest priority. Setting the priority to <code>'0'</code> is usually recommended for bots that will not interact directly with humans.</td>
+  </tr>
+  <tr>
+    <td><code>presence['status']</code></td>
+
+    <td>Free form, human readable text that describes the agent's status. For example, <code>"Ready for data"</code>, or <code>"Executing job"</code>. The status text will usually be displayed in a client's roster.</td>
+  </tr>
+  <tr>
+    <td><code>presence['to']</code></td>
+    <td>Standard stanza interface. The JID of the presence stanza's recipient.</td>
+
+  </tr>
+  <tr>
+    <td><code>presence['type']</code></td>
+    <td>
+      <p>Be careful, this attribute does not correspond exactly with the XML of a presence stanza since. The values that may be used with <code>'type'</code> are: <code>'available'</code>, <code>'away'</code>, <code>'chat'</code>, <code>'dnd'</code>, <code>'error'</code>, <code>'probe'</code>, <code>'subscribe'</code>, <code>'subscribed'</code>, <code>'unavailable'</code>, <code>'unsubscribe'</code>, <code>'unsubscribed'</code>, and <code>'xa'</code></p>
+
+      <p><b>Note:</b> The <code>'type'</code> key maps to both the <code>type</code> attribute and the <code>show</code> element of a presence stanza.</p>
+    </td>
+  </tr>  
+  <tr>
+
+    <td><code>presence.reply()</code></td>
+    <td>A standard stanza interface method. If the presence has a type of <code>'subscribe'</code> or <code>'unsubscribe'</code>, the reply presence will have a type of <code>'subscribed'</code> or <code>'unsubscribed'</code>, respectively.</td>
+  </tr>
+
+</table>
+
+<h2>Plugin Extensions</h2>
+<h3><a href="http://xmpp.org/extensions/xep-0045.html">XEP-0045: Multi-User Chat</a></h3>
+<p>The <a href="http://xmpp.org/extensions/xep-0045.html">XEP-0045</a> plugin adds support for the <code><x xmlns="http://jabber.org/protocol/muc#user" /></code> element as part of presence stanzas. Not every possible subelement of <code><x xmlns="http://jabber.org/protocol/muc#user" /></code> is supported, but interfaces for the <code><item /></code> element are provided.</p>
+
+<table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
+  <tr>
+    <th width="250">Name:</th>
+    <th>Purpose:</th>
+  </tr>
+  <tr>
+    <td><code>presence['muc']['affiliation']</code></td>
+    <td>Provide the agent's affiliation with the chatroom. Possible values are: <code>'owner'</code>, <code>'admin'</code>, <code>'member'</code>, <code>'outcast'</code>, or <code>''</code> for no affiliation. Affiliations are persisted across visits to the chatroom and are useful for controlling who may enter the room.</td>
+
+  </tr>
+  <tr>
+    <td><code>presence['muc']['jid']</code></td>
+    <td>If the chatroom is not anonymous, or the agent has sufficient privileges, then the JID for other members in the chatroom may be found from their presence updates using <code>presence['muc']['jid']</code>.</td>
+  </tr>
+  <tr>
+    <td><code>presence['muc']['nick']</code></td>
+
+    <td><p>The nickname used by a participant in the chatroom. It is equivalent to <code>presence['from'].resource</code>.</p>
+    <p><b>Note:</b> It is not possible to change the agent's room nick by modifying <code>presence['muc']['nick']</code>. The nick must be set before joining the room.</td>
+  </tr>
+  <tr>
+    <td><code>presence['muc']['role']</code></td>
+
+    <td>The chatroom participant's role in the room. Possible values are: <code>'visitor'</code>, <code>'participant'</code>, <code>'moderator'</code>, or <code>''</code> for no role. Roles are typically more temporary than affiliations and are used to control what room participants may do to manage the room's configuration and the roles of other participants.</td>
+  </tr>
+  <tr>
+    <td><code>presence['muc']['room']</code></td>
+
+    <td>
+      <p>The name of the chatroom. It is equivalent to <code>presence['from'].bare</code>.</p>
+      <p><b>Note:</b> It is not possible to change the room name by modifying <code>presence['muc']['room']</code>.</p>
+    </td>
+  </tr>
+
+</table>
