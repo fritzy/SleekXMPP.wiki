@@ -24,24 +24,7 @@
 <p>Another change is needed in <code>handleMessageAddedToBackend</code> where an HTML-IM response is created. The HTML content should be enclosed in a single element, such as a <code><p></code> tag.</p> 
  
 <h3>Updated Code</h3> 
-<pre><code>def handleIncomingXMPPEvent(self, event):
-    msgLocations = {sleekxmpp.stanza.presence.Presence: "status",
-                    sleekxmpp.stanza.message.Message: "body"}
- 
-    message = event[msgLocations[type(event)]]
-    user = self.backend.getUserFromJID(event["from"].jid)
-    if user is not None:
-      self.backend.addMessageFromUser(message, user)
-  
-def handleMessageAddedToBackend(self, message):
-    body = message.user + ": " + message.text
-    htmlBody = "<p><a href=\"%(uri)s\">%(user)s</a>: %(message)s</p>" % {
-      "uri": self.url + "/" + message.user,
-      "user": message.user, 
-      "message": message.text }
-    for subscriberJID in self.backend.getSubscriberJIDs(message.user):
-      self.xmpp.sendMessage(subscriberJID, body, mhtml=htmlBody)
-</code></pre> 
+<script src="http://gist.github.com/410061.js"></script>
 <p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/Bot.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/Bot.py">See the original code</a></p> 
  
  
@@ -53,19 +36,7 @@ def handleMessageAddedToBackend(self, message):
 <p>For the method <code>handleIncomingXMPPPresence</code>, the attribute <code>"jid"</code> is again converted to <code>"from"</code> to get a JID object for the presence stanza's sender, and the <code>jid</code> attribute is used to access the string version of that JID object. A check is also added in case <code>user</code> is <code>None</code>, but the check could (and probably should) be placed in <code>getShouldMonitorPresenceFromUser</code>.</p> 
  
 <h3>Updated Code</h3> 
-<pre><code>def handleConfigurationCommand(self, form, sessionId):
-    values = form.getValues()
-    monitorPresence = values["monitorPresence"]
-    jid = self.xmpp.plugin["xep_0050"].sessions[sessionId]["jid"]
-    user = self.backend.getUserFromJID(jid)
-    self.backend.setShouldMonitorPresenceFromUser(user, monitorPresence)
- 
-def handleIncomingXMPPPresence(self, event):
-    user = self.backend.getUserFromJID(event["from"].jid)
-    if user is not None:
-      if self.backend.getShouldMonitorPresenceFromUser(user):
-        self.handleIncomingXMPPEvent(event)
-</code></pre> 
+<script src="http://gist.github.com/410062.js"></script>
 <p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/ConfigurableBot.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/ConfigurableBot.py">See the original code</a></p> 
  
  
@@ -77,23 +48,8 @@ def handleIncomingXMPPPresence(self, event):
  
 <p>Since this implementation of CheshiR uses an XMPP component, it must include a <code>from</code> attribute in all messages that it sends. Adding the <code>from</code> attribute is done by including <code>mfrom=self.xmpp.jid</code> in calls to <code>self.xmpp.sendMessage</code>.</p> 
  
-<h3>Updated Code</h3> 
-<pre><code>  def handleXMPPPresenceProbe(self, event):
-    self.xmpp.sendPresence(pto = event["from"])
- 
-  def handleXMPPPresenceSubscription(self, subscription):
-    if subscription["type"] == "subscribe":
-      userJID = subscription["from"].jid
-      self.xmpp.sendPresenceSubscription(pto=userJID, ptype="subscribed")
-      self.xmpp.sendPresence(pto = userJID)
-      self.xmpp.sendPresenceSubscription(pto=userJID, ptype="subscribe")
- 
-  def handleMessageAddedToBackend(self, message):
-    body = message.user + ": " + message.text
-    for subscriberJID in self.backend.getSubscriberJIDs(message.user):
-      print subscriberJID, body
-      self.xmpp.sendMessage(subscriberJID, body, mfrom=self.xmpp.jid)
-</code></pre> 
+<h3>Updated Code</h3>
+<script src="http://gist.github.com/410065.js"></script>
 <p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/SimpleComponent.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/SimpleComponent.py">See the original code</a></p> 
  
 <h2>Example 14-6. CheshiR IM server component with in-band registration support. (Page 223)</h2> 
@@ -110,27 +66,5 @@ def handleIncomingXMPPPresence(self, event):
 <p>While the final code example can look daunting with all of the changes made, it requires very few modifications to work with the latest version of SleekXMPP. Most differences are the result of CheshiR's backend functions expecting JIDs to be strings so that they can be stripped to bare JIDs. To resolve these, use the <code>jid</code> attribute of the JID objects. Also, references to <code>"message"</code> and <code>"jid"</code> attributes need to be changed to either <code>"body"</code> or <code>"status"</code>, and either <code>"from"</code> or <code>"to"</code> depending on if the object is a message or presence stanza and which of the JIDs from the stanza is needed.</p> 
  
 <h3>Updated Code</h3> 
-<pre><code>  def handleIncomingXMPPMessage(self, event) :
-    message = self.addRecipientToMessage(event["body"], event["to"].jid)
-    user = self.backend.getUserFromJID(event["from"].jid)
-    self.backend.addMessageFromUser(message, user)
- 
-  def handleIncomingXMPPPresence(self, event) :
-    if event["to"].jid == self.componentDomain :
-      user = self.backend.getUserFromJID(event["from"].jid)
-      self.backend.addMessageFromUser(event["status"], user)
- 
-  ...
- 
-  def handleXMPPPresenceSubscription(self, subscription) :
-    if subscription["type"] == "subscribe" :
-      userJID = subscription["from"].jid
-      user = self.backend.getUserFromJID(userJID)
-      contactJID = subscription["to"]
-      self.xmpp.sendPresenceSubscription(
-          pfrom=contactJID, pto=userJID, ptype="subscribed", pnick=user)
-      self.sendPresenceOfContactToUser(contactJID=contactJID, userJID=userJID)
-      if contactJID == self.componentDomain :
-        self.sendAllContactSubscriptionRequestsToUser(userJID)
-</code></pre> 
-<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/RegistrableComponent.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/RegistrableComponent.py">See the original code</a></p> 
+<script src="http://gist.github.com/410067.js"></script>
+<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/Component.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/Component.py">See the original code</a></p> 
