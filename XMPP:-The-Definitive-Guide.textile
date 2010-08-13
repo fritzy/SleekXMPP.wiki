@@ -105,7 +105,8 @@ def handleIncomingXMPPPresence(self, event):
  
 <h2>Example 14-6. CheshiR IM server component with in-band registration support. (Page 223)</h2> 
 <i>Since the CheshiR examples build on each other, see previous sections for corrections to code that is not marked as new in the book example.</i> 
-<p>After applying the changes from Example 14-4 above, the registerable component implementation should work correctly. However, it does use some API calls that have been marked as deprecated, such as <code>self.xmpp.add_handler</code>.</p> 
+<p>After applying the changes from Example 14-4 above, the registrable component implementation should work correctly. However, it does use some API calls that have been marked as deprecated, such as <code>self.xmpp.add_handler</code>.</p> 
+<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/RegistrableComponent.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/RegistrableComponent.py">See the original code</a></p> 
  
 <h2>Example 14-7. Extended CheshiR IM server component implementation. (Page 225)</h2> 
 <i>Since the CheshiR examples build on each other, see previous sections for corrections to code that is not marked as new in the book example.</i> 
