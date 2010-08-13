@@ -219,7 +219,7 @@ Obviously, handling that situation in an automated fashion is not very feasible.
 <script src="http://gist.github.com/409649.js"></script>
 
 <h2><a name="example_component">Example Component Using the XEP-0077 Plugin</a></h2>
-<p>Alright, the moment we've been working towards - actually using our plugin to simplify our other applications. Here is a simple component that simply manages user registrations and sends the user a welcoming message when they register, and a farewell message when they delete their account.</p>
+<p>Alright, the moment we've been working towards - actually using our plugin to simplify our other applications. Here is a basic component that simply manages user registrations and sends the user a welcoming message when they register, and a farewell message when they delete their account.</p>
 <p>Note that we have to register the <code>'xep_0030'</code> plugin first, and that we specified the form fields we wish to use with <code>self.xmpp.plugin['xep_0077'].setForm('username', 'password')</code>.</p>
 <script src="http://gist.github.com/409658.js"></script>
 
