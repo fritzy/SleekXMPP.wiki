@@ -85,7 +85,7 @@ Obviously, handling that situation in an automated fashion is not very feasible.
   <tr>
     <td><code>sub_interfaces</code></td>
     <td><p>A subset of <code>interfaces</code>, but these keys map to the text of any subelements that are direct children of the main stanza element. Thus, referencing <code>iq_object['register']['username']</code> will either execute <code>getUsername</code> or return the value in the <code>username</code> element of the query.</p>
-<p>If you need to access an element, say <code>elem</code>, that are is not a direct child of the main stanza element, you will need to add <code>getElem</code>, <code>setElem</code>, and <code>delElem</code>.</p>
+<p>If you need to access an element, say <code>elem</code>, that is not a direct child of the main stanza element, you will need to add <code>getElem</code>, <code>setElem</code>, and <code>delElem</code>.</p>
   </tr>
 </table>
 
