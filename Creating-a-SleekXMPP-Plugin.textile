@@ -31,7 +31,7 @@
 Obviously, handling that situation in an automated fashion is not very feasible.
 
 
-<h2><a name="first_steps">First Steps</a></h3>
+<h2><a name="first_steps">First Steps</a></h2>
 <p>Every plugin inherits from the class <a href="http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/base.py"><code>base.base_plugin</code></a>, and must include a <code>plugin_init</code> method. Also, plugins must be placed in the plugins directory <code>sleekxmpp/plugins</code> to be loaded.</p>
 
 <p>Now, we can open our favorite text editors and create <code>xep_0077.py</code> in <code>SleekXMPP/sleekxmpp/plugins</code>. We want to do some basic house-keeping and declare the name and description of the XEP we are implementing. If you are creating your own custom plugin, you don't need to include the <code>xep</code> attribute.</p>
