@@ -79,13 +79,14 @@ Obviously, handling that situation in an automated fashion is not very feasible.
   <tr>
     <td><code>interfaces</code></td>
     <td>
-      A list of dictionary-like keys that can be used with the stanza object. When using <code>"key"</code>, if there exists a method of the form <code>getKey</code>, <code>setKey</code>, or<code>delKey</code> (depending on context) then the result of calling that method will be returned. Otherwise, the value of the attribute <code>key</code> of the main stanza element is returned if one exists.
+      <p>A list of dictionary-like keys that can be used with the stanza object. When using <code>"key"</code>, if there exists a method of the form <code>getKey</code>, <code>setKey</code>, or<code>delKey</code> (depending on context) then the result of calling that method will be returned. Otherwise, the value of the attribute <code>key</code> of the main stanza element is returned if one exists.</p>
+     <p><b>Note:</b> The accessor methods currently use title case, and not camel case. Thus if you need to access an item named <code>"methodName"</code> you will need to use <code>getMethodname</code>. This naming convention might change to full camel case in a future version of SleekXMPP.</p>
     </td>
   </tr>
   <tr>
     <td><code>sub_interfaces</code></td>
     <td><p>A subset of <code>interfaces</code>, but these keys map to the text of any subelements that are direct children of the main stanza element. Thus, referencing <code>iq_object['register']['username']</code> will either execute <code>getUsername</code> or return the value in the <code>username</code> element of the query.</p>
-<p>If you need to access an element, say <code>elem</code>, that is not a direct child of the main stanza element, you will need to add <code>getElem</code>, <code>setElem</code>, and <code>delElem</code>.</p>
+<p>If you need to access an element, say <code>elem</code>, that is not a direct child of the main stanza element, you will need to add <code>getElem</code>, <code>setElem</code>, and <code>delElem</code>. See the note above about naming conventions.</p>
   </tr>
 </table>
 
