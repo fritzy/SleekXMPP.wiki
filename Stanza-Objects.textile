@@ -119,7 +119,7 @@
   </tr>
   <tr>
     <td><code>subitem</code></td>
-    <td>A tuple containing the stanza object class names for any stanzas objects that can be included in this stanza. For example, our <code><task /></code> stanza contains a few <code><param /></code> elements. If we create a stanza object for <code><param /></code>, then the name of that class will go in <code>subitem</code>.</td>
+    <td>A tuple containing the stanza object class names for any stanza objects that can be included in this stanza. For example, our <code><task /></code> stanza contains a few <code><param /></code> elements. If we create a stanza object for <code><param /></code>, then the name of that class will go in <code>subitem</code>.</td>
 
   </tr>
 </table>
