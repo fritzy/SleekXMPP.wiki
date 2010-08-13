@@ -64,6 +64,10 @@
     <td><code>stanza['error']['text']</code></td>
     <td>Text for describing the exact cause of the error.</td>
   </tr>
+  <tr>
+    <td><code>stanza.xml</code></td>
+    <td>The <code>cElement.Element</code> for the root element of the stanza, useful for appending stanzas to other XML objects.</td>
+  </tr>
 </table>
 
 <p><b>Note:</b> Custom errors may be created by appending <code>cElement.Element</code> objects to <code>stanza['error'].xml</code>.</p>
