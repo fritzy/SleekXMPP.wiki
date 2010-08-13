@@ -4,7 +4,7 @@
 <h4>Listening for Events:</h4>
 <p>To add a custom event handler, use the following:</p>
 <pre>xmpp.add_event_handler("event_name", my_handler)</pre>
-<p>Where <code>my_handler</code> is a function that can accept a single value which is the event data associated with <code>event_name</code>.</p>
+<p>Where <code>xmpp</code> is a SleekXMPP client or component object, and <code>my_handler</code> is a function that can accept a single value which is the event data associated with <code>event_name</code>.</p>
 
 <h3>Events:</h3>
 
