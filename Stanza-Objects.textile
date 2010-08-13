@@ -136,4 +136,4 @@
 
 <p><b>Note:</b> The final step is to associate the <code><task /></code> stanza with <code><iq /></code> stanzas. Given a SleekXMPP object <code>xmpp</code>, we can do this by calling <code>xmpp.stanzaPlugin(Iq, Task)</code></p>
 
-<p><b>Congratulations!</b> You now have a pair of stanza objects to use. See [[Creating a SleekXMPP Plugin]] for further examples on extending SleekXMPP's functionality.</p>
+<p><b>Congratulations!</b> You now have a pair of stanza objects to use. See [[Creating a SleekXMPP Plugin]] for further examples on extending SleekXMPP's functionality and how to register a callback handler to extract your stanza objects from the stream.</p>
