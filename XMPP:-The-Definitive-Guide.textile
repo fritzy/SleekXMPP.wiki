@@ -111,4 +111,31 @@ def handleIncomingXMPPPresence(self, event):
  
 <h2>Example 14-7. Extended CheshiR IM server component implementation. (Page 225)</h2> 
 <i>Since the CheshiR examples build on each other, see previous sections for corrections to code that is not marked as new in the book example.</i> 
-<p>TODO</p> 
+ 
+<p>While the final code example can look daunting with all of the changes made, it requires very few modifications to work with the latest version of SleekXMPP. Most differences are the result of CheshiR's backend functions expecting JIDs to be strings so that they can be stripped to bare JIDs. To resolve these, use the <code>jid</code> attribute of the JID objects. Also, references to <code>"message"</code> and <code>"jid"</code> attributes need to be changed to either <code>"body"</code> or <code>"status"</code>, and either <code>"from"</code> or <code>"to"</code> depending on if the object is a message or presence stanza and which of the JIDs from the stanza is needed.</p> 
+ 
+<h3>Updated Code</h3> 
+<pre><code>  def handleIncomingXMPPMessage(self, event) :
+    message = self.addRecipientToMessage(event["body"], event["to"].jid)
+    user = self.backend.getUserFromJID(event["from"].jid)
+    self.backend.addMessageFromUser(message, user)
+ 
+  def handleIncomingXMPPPresence(self, event) :
+    if event["to"].jid == self.componentDomain :
+      user = self.backend.getUserFromJID(event["from"].jid)
+      self.backend.addMessageFromUser(event["status"], user)
+ 
+  ...
+ 
+  def handleXMPPPresenceSubscription(self, subscription) :
+    if subscription["type"] == "subscribe" :
+      userJID = subscription["from"].jid
+      user = self.backend.getUserFromJID(userJID)
+      contactJID = subscription["to"]
+      self.xmpp.sendPresenceSubscription(
+          pfrom=contactJID, pto=userJID, ptype="subscribed", pnick=user)
+      self.sendPresenceOfContactToUser(contactJID=contactJID, userJID=userJID)
+      if contactJID == self.componentDomain :
+        self.sendAllContactSubscriptionRequestsToUser(userJID)
+</code></pre> 
+<p><a href="http://github.com/legastero/xmpp-tdg/blob/master/code/CheshiR/RegistrableComponent.py">View full source</a> | <a href="http://github.com/remko/xmpp-tdg/blob/master/code/CheshiR/RegistrableComponent.py">See the original code</a></p> 
