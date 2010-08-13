@@ -1,6 +1,6 @@
 	<p>In <span class="caps">XMPP</span>, data is sent over an <span class="caps">XML</span> Stream.  Any direct child to the root stream element in an <span class="caps">XML</span> Stream are called stanzas.  In the jabber:client namespace (the main one used in <span class="caps">XMPP</span>), we have 3 stanzas:
 	<ul>
-		<li>&lt;message /&gt;</li>
+		<li>&lt;message /&gt;  [[Stanzas: Message]]</li>
 		<li>&lt;presence /&gt;</li>
 		<li>&lt;iq /&gt;</li>
 	</ul></p>
@@ -22,15 +22,3 @@ sleekxmpp.Presence()</code></p>
   print (msg.keys()) #prints (to, from, type, body, subject, mucroom, mucnick)
   print (msg['body']) # prints the message body
   msg.reply("Thanks for sending me \"%(body)s\"" % msg).send()</code></pre></p>
-
-Common Keys:
-All stanzas have the following keys:
-
-stanza['id'] can by any string, ideally unique
-stanza['type'] values vary by stanza
-stanza['to'] / stanza['from'] may be a JID object or "usernode@serverdomain/resource". Always returns a JID object.
-
-stanza['error']['type']
-stanza['error']['condition']
-stanza['error']['text']
-Custom errors may be added by appending cElement.Element's to stanza['error'].xml
