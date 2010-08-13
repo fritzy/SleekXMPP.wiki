@@ -68,6 +68,13 @@
     <td><code>stanza.xml</code></td>
     <td>The <code>cElement.Element</code> for the root element of the stanza, useful for appending stanzas to other XML objects.</td>
   </tr>
+  <tr>
+    <td><code>stanza.enable()</code></td>
+    <td><p>There can be many possible substanzas defined for a stanza object, but the XML for those substanzas will not show in the final XML unless they are first enabled. Usually, substanzas are enabled by directly interacting with them and setting values. However, sometimes it is necessary to include a bare version of the substanza even when there is no additional data. For this, the <code>enable()</code> method initializes a stanza to its default state without any children elements, and will include that XML in the parent stanza's output. For example, <code>iq['disco_info'].enable()</code> would generate a bare <code>disco#info</code> stanza:</p>
+<pre><code><iq>
+  <query xmlns="http://jabber.org/protocol/disco#info" />
+</iq></code></pre>
+   </td>
 </table>
 
 <p><b>Note:</b> Custom errors may be created by appending <code>cElement.Element</code> objects to <code>stanza['error'].xml</code>.</p>
