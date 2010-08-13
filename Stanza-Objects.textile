@@ -84,7 +84,7 @@
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
   <tr>
-    <th width="250">Attribute:</th>
+    <th>Attribute:</th>
     <th>Purpose:</th>
   </tr>
   <tr>
