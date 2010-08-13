@@ -32,8 +32,8 @@
 
 <table border="2" cellspacing="0" cellpadding="6" rules="groups" frame="hsides">
   <tr>
-    <td width="200">Name:</td>
-    <td>Description:</td>
+    <th width="200">Name:</th>
+    <th>Description:</th>
   </tr>
   <tr>
     <td><code>stanza['id']</code></td>
