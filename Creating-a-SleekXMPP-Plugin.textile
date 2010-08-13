@@ -102,7 +102,7 @@ Obviously, handling that situation in an automated fashion is not very feasible.
 
 <p>Now that we have a custom stanza object, we need to be able to detect when we receive one. To do this, we register a stream handler that will pattern match stanzas off of the XML stream against our stanza object's element name and namespace. To do so, we need to create a <code>Callback</code> object which contains an XML fragment that can identify our stanza type. We can add this handler registration to our <code>plugin_init</code> method.</p>
 
-<p>Also, we need to associate our <code>Registration</code> class with IQ stanzas; that requires the use of <code>self.xmpp.stanzaPlugin</code> which takes the class of a parent stanza type followed by the substanza type. In our case, the parent stanza is an IQ stanza, and the substanza is our registration query.</p>
+<p>Also, we need to associate our <code>Registration</code> class with IQ stanzas; that requires the use of the <code>registerStanzaPlugin</code> function (in <code>sleekxmpp.xmlstream.stanzabase</code>) which takes the class of a parent stanza type followed by the substanza type. In our case, the parent stanza is an IQ stanza, and the substanza is our registration query.</p>
 
 <p>The <code>__handleRegistration</code> method referenced in the callback will be our handler function to process registration requests.</p>
 
