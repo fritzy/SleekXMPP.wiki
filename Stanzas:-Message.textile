@@ -11,4 +11,4 @@ msg['mucroom'] return only object that returns the room if type is groupchat -- 
 msg['mucnick'] return only object that returns the nickname of the user who sent the message if type is groupchat -- same as msg['from'].resource
 
 Plugins: htmlim.py XEP-0071 http://xmpp.org/extensions/xep-0071.html
-msg['html'] can be cElementTree Element. Will wrap in {http://www.w3.org/1999/xhtml}body for you. Returns {http://www.w3.org/1999/xhtml}body Element w/ children.
+msg['html']['html'] can be cElementTree Element. Will wrap in {http://www.w3.org/1999/xhtml}body for you if you don't include it. Returns {http://www.w3.org/1999/xhtml}body Element w/ children.
