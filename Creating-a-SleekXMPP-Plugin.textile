@@ -84,13 +84,15 @@ Obviously, handling that situation in an automated fashion is not very feasible.
   </tr>
   <tr>
     <td><code>sub_interfaces</code></td>
-    <td>A subset of <code>interfaces</code>, but these keys map to the text of any subelements of the stanza's main element instead. Thus, referencing <code>iq_object['register']['username']</code> will either execute <code>getUsername</code> and return the value in the <code>username</code> element of the query.</td>
+    <td>A subset of <code>interfaces</code>, but these keys map to the text of any subelements of the stanza's main element instead. Thus, referencing <code>iq_object['register']['username']</code> will either execute <code>getUsername</code> or return the value in the <code>username</code> element of the query.</td>
   </tr>
 </table>
 
 <script src="http://gist.github.com/408308.js"></script>
 
 <p>Setting a <code>sub_interface</code> attribute to <code>""</code> will remove that subelement. Since we want to include empty registration fields in our form, we need the <code>addField</code> method to add the empty elements.</p>
+
+<p>Since the <code>registered</code> and <code>remove</code> elements are just flags, we need to add custom logic to enforce the binary behavior.</p>
 
 <h2><a name="extracting_stanzas">Extracting Stanzas from the XML Stream</a></h2>
 
