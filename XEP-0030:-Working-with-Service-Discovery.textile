@@ -3,7 +3,7 @@
 <h4>Contents</h4>
 <ul>
   <li><a href="#background">Background</a></li>
-  <li><a href="#transition">Transitioning from Previous Version</a></li>
+  <li><a href="#transition">Transitioning from Previous Versions</a></li>
   <li><a href="#configuration">Configuring Service Discovery</a></li>
   <li><a href="#basic">Basic Usage</a></li>
 
