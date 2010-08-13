@@ -79,19 +79,18 @@ Obviously, handling that situation in an automated fashion is not very feasible.
   <tr>
     <td><code>interfaces</code></td>
     <td>
-      A list of dictionary-like keys that can be used with the stanza object. When using <code>"key"</code>, if there exists a method of the form <code>getKey</code> or <code>setKey</code> (depending on context) then the result of calling that method will be returned. Thus, referencing <code>iq_object['register']['username']</code> will execute <code>getUsername</code> and return the value in the <code>username</code> element of the query.
+      A list of dictionary-like keys that can be used with the stanza object. When using <code>"key"</code>, if there exists a method of the form <code>getKey</code>, <code>setKey</code>, or<code>delKey</code> (depending on context) then the result of calling that method will be returned. Otherwise, the value of the attribute <code>key</code> of the main stanza element is returned if one exists.
     </td>
-
   </tr>
   <tr>
     <td><code>sub_interfaces</code></td>
-    <td>Similar to <code>interfaces</code>, but these keys map to the text of any subelements of the stanza's main element.</td>
+    <td>A subset of <code>interfaces</code>, but these keys map to the text of any subelements of the stanza's main element instead. Thus, referencing <code>iq_object['register']['username']</code> will either execute <code>getUsername</code> and return the value in the <code>username</code> element of the query.</td>
   </tr>
 </table>
 
 <script src="http://gist.github.com/408308.js"></script>
 
-<p>The method <code>self._getSubText</code> is provided by <code>ElementBase</code> and simply extracts the text from a subelement. The new <code>self._setItem</code> method first attempts to remove any matching XML entry (using <code>self._delItem</code>) and then creates a new XML element to append to the registration query.</p>
+<p>Setting a <code>sub_interface</code> attribute to <code>""</code> will remove that subelement. Since we want to include empty registration fields in our form, we need the <code>addField</code> method to add the empty elements.</p>
 
 <h2><a name="extracting_stanzas">Extracting Stanzas from the XML Stream</a></h2>
 
