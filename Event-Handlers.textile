@@ -1,23 +1,24 @@
 <p>SleekXMPP has an event-driven architecture, which makes understanding how SleekXMPP generates and handles events necessary. SleekXMPP's events fall in two categories: stream events, and triggered events. Stream events arise whenever particular stanzas are received from the XML stream. Triggered events are created whenever <code>xmpp.event(name, data)</code> is called (where <code>xmpp</code> is a SleekXMPP object). See the [[Event Index]] for a table of event names and their associated data objects.</p>
 
-<h2>Creating Stream Event Handlers</h2>
-<p>Creating a stream event handler requires a bit of setup. First, we must register a callback handler with the signature of the stanza we wish to handle. For example, taking the <code><task /></code> stanza example from [[Stanza Objects]], we would define the following callback:</p>
-
-<script src="http://gist.github.com/417270.js"></script>
-
-<p>Note that the callback takes a name. The name is necessary if you later wish to remove the handler.</p>
-
-<p>The reference <code>self.handle_task</code> is a method that accepts at least one parameter - a stanza object; in this case, an <code><iq /></code> stanza object.</p>
-
 <h2>Creating Regular Event Handlers</h2>
 
-<p>Handling a triggered event is a simpler process. For example, if you wish to respond to the <code>"presence_available"</code> event, you would do the following:</p>
+<p>Handling a triggered event is a simple process. For example, if you wish to respond to the <code>"presence_available"</code> event, you would do the following:</p>
 
 <script src="http://gist.github.com/417277.js"></script>
 
 <p>The method <code>self.handle_available</code> will need to accept one argument - a <code><presence /></code> stanza object. To see what stanzas events use, check the [[Event Index]].</p>
 
 <p>Now, there are two optional parameters to <code>add_event_handler</code>. These are: <code>threaded</code> and <code>disposable</code>. Using <code>threaded=True</code> will allow the event handler to run in its own thread. If you include <code>disposable=True</code> then the event will only be handled once and then the handler will be removed.</p>
+
+
+<h2>Creating Stream Event Handlers</h2>
+<p>Creating a stream event handler requires a bit more setup. First, we must register a callback handler with the signature of the stanza we wish to handle. For example, taking the <code><task /></code> stanza example from [[Stanza Objects]], we would define the following callback:</p>
+
+<script src="http://gist.github.com/417270.js"></script>
+
+<p>Note that the callback takes a name. The name is necessary if you later wish to remove the handler.</p>
+
+<p>The reference <code>self.handle_task</code> is a method that accepts at least one parameter - a stanza object; in this case, an <code><iq /></code> stanza object.</p>
 
 <h2>Removing Handlers</h2>
 
