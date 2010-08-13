@@ -89,7 +89,7 @@
   </tr>
   <tr>
     <td><code>namespace</code></td>
-    <td>The namespace our stanza object lives in. In this case, <code>"example:stanza"</code></td>
+    <td>The namespace our stanza object lives in. In this case, <code>"example:task"</code></td>
 
   </tr>
   <tr>
