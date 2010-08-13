@@ -4,7 +4,7 @@
  
 <p>However, since publication, SleekXMPP has advanced from version 0.2.1 to version 1.0 and there have been several major API changes. The most notable is the introduction of <a href="http://wiki.github.com/fritzy/SleekXMPP/stanza-objects">stanza objects</a> which have simplified and standardized interactions with the XMPP XML stream.</p> 
  
-<p>What follows is a walkthrough of <i>The Definitive Guide</i> highlighting the changes needed to make the code examples work with version 1.0 of SleekXMPP.</p> 
+<p>What follows is a walkthrough of <i>The Definitive Guide</i> highlighting the changes needed to make the code examples work with version 1.0 of SleekXMPP. These changes have been kept to a minimum to preserve the correlation with the book's explanations.</p> 
  
  
 <h2>Example 2-2. Implementation of a basic bot that echoes all incoming messages back to its sender. (Page 26)</h2> 
