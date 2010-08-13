@@ -3,6 +3,7 @@
 <h4>Contents</h4>
 <ul>
   <li><a href="#background">Background</a></li>
+  <li><a href="#transition">Transitioning from Previous Version</a></li>
   <li><a href="#configuration">Configuring Service Discovery</a></li>
   <li><a href="#basic">Basic Usage</a></li>
 
@@ -16,6 +17,9 @@
 <p>Every XMPP entity may possess what are called nodes. A node is just a name for some aspect of an XMPP entity. For example, if an XMPP entity provides <a href="http://xmpp.org/extensions/xep-0050.html">Ad-Hoc Commands</a>, then it will have a node named <code>http://jabber.org/protocol/commands</code> which will contain information about the commands provided. Other agents using these ad-hoc commands will interact with the information provided by this node. Note that the node name is just an identifier; there is no inherent meaning.</p>
 
 <p>Working with service discovery is about creating and querying these nodes. According to XEP-0030, a node may contain three types of information: identities, features, and items. (Further, extensible, information types are defined in <a href="http://xmpp.org/extensions/xep-0128.html">XEP-0128</a>, but they are not yet implemented by SleekXMPP.) SleekXMPP provides methods to configure each of these node attributes.</p>
+
+<h2><a name="transition">Transitioning from Previous Versions</a></h2>
+<p>The new plugin for XEP-0030 is almost entirely backwards compatible with the previous plugin. However, the method <code>parseInfo()</code> is no longer used. The <code>'identities'</code> and <code>'features'</code> keys, or the methods <code>getIdentities()</code> and <code>getFeatures()</code>, for the new <code>DiscoInfo</code> stanza object now provide that information.</p>
 
 <h2><a name="configuration">Configuring Service Discovery</a></h2>
 
