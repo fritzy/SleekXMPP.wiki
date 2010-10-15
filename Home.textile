@@ -1,7 +1,0 @@
-	<p>SleekXMPP is a flexible <span class="caps">XMPP</span> client/component/server library for Python 2.6 and 3+ focused on flexibility, ease of use, and every <span class="caps">XMPP</span> extension (<span class="caps">XEP</span>) as a plugin. <a href="http://andyet.net/team/nathan">Nathan Fritz</a>, the primary author, is a fulltime <span class="caps">XMPP</span> and messaging system consultant at <a href="http://andyet.net/team/nathan">&#38;yet</a>. Feel free to add him <a href="xmpp:fritzy@netflint.net?message">xmpp:fritzy@netflint.net</a> for assistance or comments.</p>
-
-<p>Google Discussion Group: <a href='http://groups.google.com/group/sleekxmpp-discussion?pli=1'>sleekxmpp-discussion</a>
-
-	<p>SleekXMPP is featured in O&#8217;Reilly&#8217;s <i><a href="http://www.amazon.com/XMPP-Definitive-Real-Time-Applications-Technologies/dp/059652126X"><span class="caps">XMPP</span>: The Definitive Guide</i></a> (by <a href="http://stpeter.im">Peter Saint-Andre</a>, <a href="http://kismith.co.uk">Kevin Smith</a>, <a href="http://el-tramo.be/">Remko Tronçon</a>) for all of the code examples.  As SleekXMPP's API has had some major revisions since 0.2.1 as featured in the book, please read the [[XMPP: The Definitive Guide]] transition docs.</p>
-
-	<p>Please read the [[Developer Docs]]</p>
