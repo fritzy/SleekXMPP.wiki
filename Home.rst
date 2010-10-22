@@ -20,3 +20,8 @@ Please read the [[Developer Docs]].
 
 **Google Discussion Group:** [[sleekxmpp-discussion|http://groups.google.com/group/sleekxmpp-discussion?pli=1]]
 
+Note on Code Examples:
+~~~~~~~~~~~~~~~~~~~~~~
+Due to the Github wiki system migration, many code examples don't appear anymore
+(but we're working on getting them back). For now, you can find them all at
+[[http://gist.github.com/legastero]].
