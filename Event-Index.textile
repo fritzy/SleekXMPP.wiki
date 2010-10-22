@@ -79,7 +79,7 @@
       <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">XEP-0030</a></td>
       <td>
 	<p><b>Note:</b> In development.</p>
-	<p>Notice that a <code>disco#info</code> query has been received and a response is needed. The <code>xep_0030</code> plugin already handles this event, but that handler will not run if you register your own handler. See the <a href="http://wiki.github.com/fritzy/SleekXMPP/xep-0030-working-with-service-discovery">XEP-0030 docs</a> for more information.</p>
+	<p>Notice that a <code>disco#info</code> query has been received and a response is needed. The <code>xep_0030</code> plugin already handles this event, but that handler will not run if you register your own handler. See the <a href="http://wiki.github.com/fritzy/SleekXMPP/>XEP-0030:-Working-with-Service-Discovery"XEP-0030 docs</a> for more information.</p>
 
       </td>
     </tr>
@@ -100,7 +100,7 @@
       <td><a href="http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py">XEP-0030</a></td>
       <td>
 	<p><b>Note:</b> In development.</p>
-	<p>Notice that a <code>disco#items</code> query has been received and a response is needed. The <code>xep_0030</code> plugin already handles this event, but that handler will not run if you register your own handler. See the <a href="http://wiki.github.com/fritzy/SleekXMPP/xep-0030-working-with-service-discovery">XEP-0030 docs</a> for more information.</p>
+	<p>Notice that a <code>disco#items</code> query has been received and a response is needed. The <code>xep_0030</code> plugin already handles this event, but that handler will not run if you register your own handler. See the <a href="http://wiki.github.com/fritzy/SleekXMPP/XEP-0030:-Working-with-Service-Discovery">XEP-0030 docs</a> for more information.</p>
 
       </td>
     </tr>
