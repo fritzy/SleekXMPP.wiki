@@ -7,7 +7,7 @@ Fritz|http://andyet.net/team/nathan]], the primary author, is a full-time XMPP a
 system consultant at [[&yet|http://andyet.net/team/nathan]]. Feel free to add him at
 [[xmpp:fritzy@netflint.net|xmpp:fritzy@netflint.net?message]] for assistance or comments.
 
-SleekXMPP is featured in O’Reilly’s [[XMPP: The Definitive
+SleekXMPP is featured in O'Reilly's [[XMPP: The Definitive
 Guide|http://www.amazon.com/XMPP-Definitive-Real-Time-Applications-Technologies/dp/059652126X]]
 (by [[Peter Saint-Andre|http://stpeter.im]], [[Kevin Smith|http://kismith.co.uk]], and [[Remko
 Tronçon|http://el-tramo.be/]] ) for all of the code examples. As SleekXMPP's API has had
@@ -21,7 +21,7 @@ Please read the [[Developer Docs]].
 **Google Discussion Group:** [[sleekxmpp-discussion|http://groups.google.com/group/sleekxmpp-discussion?pli=1]]
 
 Note on Code Examples:
-~~~~~~~~~~~~~~~~~~~~~~
+----------------------
 Due to the Github wiki system migration, many code examples don't appear anymore
 (but we're working on getting them back). For now, you can find them all at
 [[http://gist.github.com/legastero]].
