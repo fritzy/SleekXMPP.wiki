@@ -21,13 +21,14 @@ explanations, so be aware that some code may not use current best practices.
 Example 2-2. Implementation of a basic bot that echoes all incoming messages back to its sender. (Page 26)
 ----------------------------------------------------------------------------------------------------------
 
-The echo bot example requires a change to the `handleIncomingMessage` method
+The echo bot example requires a change to the ``handleIncomingMessage`` method
 to reflect the use of the [[Message|Stanzas: Message]] stanza object. The
-`"jid"` field of the message object should now be `"from"` to match the
-`from` attribute of the actual XML message stanza. Likewise, `"message"`
-changes to `"body"` to match the `body` element of the message stanza.
+``"jid"`` field of the message object should now be ``"from"`` to match the
+``from`` attribute of the actual XML message stanza. Likewise, ``"message"``
+changes to ``"body"`` to match the ``body`` element of the message stanza.
 
-### Updated Code ###
+Updated Code
+~~~~~~~~~~~~
 ```python
 def handleIncomingMessage(self, message):
     self.xmpp.sendMessage(message["from"], message["body"])
@@ -43,23 +44,24 @@ The main event handling method in the Bot class is meant to process both message
 events and presence update events. With the new changes in SleekXMPP 1.0,
 extracting a CheshiR status &quot;message&quot; from both types of stanzas
 requires accessing different attributes. In the case of a message stanza, the
-`"body"` attribute would contain the CheshiR message. For a presence event,
-the information is stored in the `"status"` attribute. To handle both cases,
+``"body"`` attribute would contain the CheshiR message. For a presence event,
+the information is stored in the ``"status"`` attribute. To handle both cases,
 we can test the type of the given event object and look up the proper attribute
 based on the type.
 
-Like in the EchoBot example, the expression `event["jid"]` needs to change
-to `event["from"]`> in order to get a JID object for the stanza's sender.
-Because other functions in CheshiR assume that the JID is a string, the `jid`
+Like in the EchoBot example, the expression ``event["jid"]`` needs to change
+to ``event["from"]``> in order to get a JID object for the stanza's sender.
+Because other functions in CheshiR assume that the JID is a string, the ``jid``
 attribute is used to access the string version of the JID. A check is also added
-in case `user` is `None`, but the check could (and probably should) be
-placed in `addMessageFromUser`.
+in case ``user`` is ``None``, but the check could (and probably should) be
+placed in ``addMessageFromUser``.
 
-Another change is needed in `handleMessageAddedToBackend` where
+Another change is needed in ``handleMessageAddedToBackend`` where
 an HTML-IM response is created. The HTML content should be enclosed in a single
-element, such as a `<p>` tag.
+element, such as a ``<p>`` tag.
 
-### Updated Code ###
+Updated Code
+~~~~~~~~~~~~
 ```python
   def handleIncomingXMPPEvent(self, event):
     msgLocations = {sleekxmpp.stanza.presence.Presence: "status",
@@ -89,19 +91,20 @@ Example 14-3. Configurable CheshiR IM bot implementation. (Page 217)
 corrections to code that is not marked as new in the book example.*
 
 The main difference for the configurable IM bot is the handling for the
-data form in `handleConfigurationCommand`. The test for equality
-with the string `"1"` is no longer required; SleekXMPP converts
-boolean data form fields to the values `True` and `False`
+data form in ``handleConfigurationCommand``. The test for equality
+with the string ``"1"`` is no longer required; SleekXMPP converts
+boolean data form fields to the values ``True`` and ``False``
 automatically.
 
-For the method `handleIncomingXMPPPresence`, the attribute
-`"jid"` is again converted to `"from"` to get a JID
-object for the presence stanza's sender, and the `jid` attribute is
+For the method ``handleIncomingXMPPPresence``, the attribute
+``"jid"`` is again converted to ``"from"`` to get a JID
+object for the presence stanza's sender, and the ``jid`` attribute is
 used to access the string version of that JID object. A check is also added in
-case `user` is `None`, but the check could (and probably
-should) be placed in `getShouldMonitorPresenceFromUser`.
+case ``user`` is ``None``, but the check could (and probably
+should) be placed in ``getShouldMonitorPresenceFromUser``.
 
-### Updated Code ###
+Updated Code
+~~~~~~~~~~~~
 ```python
   def handleConfigurationCommand(self, form, sessionId):
     values = form.getValues()
@@ -127,19 +130,20 @@ Example 14-4. CheshiR IM server component implementation. (Page 220)
 corrections to code that is not marked as new in the book example.*
 
 Like several previous examples, a needed change is to replace
-`subscription["from"]` with `subscription["from"].jid` because the
-`BaseXMPP` method `makePresence` requires the JID to be a string.
+``subscription["from"]`` with ``subscription["from"].jid`` because the
+``BaseXMPP`` method ``makePresence`` requires the JID to be a string.
 
-A correction needs to be made in `handleXMPPPresenceProbe` because a line was
-left out of the original implementation; the variable `user` is undefined. The
-JID of the user can be extracted from the presence stanza's `from` attribute.
+A correction needs to be made in ``handleXMPPPresenceProbe`` because a line was
+left out of the original implementation; the variable ``user`` is undefined. The
+JID of the user can be extracted from the presence stanza's ``from`` attribute.
 
 Since this implementation of CheshiR uses an XMPP component, it must
-include a `from` attribute in all messages that it sends. Adding the
-`from` attribute is done by including `mfrom=self.xmpp.jid` in calls to
-`self.xmpp.sendMessage`.
+include a ``from`` attribute in all messages that it sends. Adding the
+``from`` attribute is done by including ``mfrom=self.xmpp.jid`` in calls to
+``self.xmpp.sendMessage``.
 
-### Updated Code ###
+Updated Code
+~~~~~~~~~~~~
 ```python
   def handleXMPPPresenceProbe(self, event) :
     self.xmpp.sendPresence(pto = event["from"])
@@ -185,13 +189,14 @@ While the final code example can look daunting with all of the changes
 made, it requires very few modifications to work with the latest version of
 SleekXMPP. Most differences are the result of CheshiR's backend functions
 expecting JIDs to be strings so that they can be stripped to bare JIDs. To
-resolve these, use the `jid` attribute of the JID objects. Also,
-references to `"message"` and `"jid"` attributes need to
-be changed to either `"body"` or `"status"`, and either
-`"from"` or `"to"` depending on if the object is a message
+resolve these, use the ``jid`` attribute of the JID objects. Also,
+references to ``"message"`` and ``"jid"`` attributes need to
+be changed to either ``"body"`` or ``"status"``, and either
+``"from"`` or ``"to"`` depending on if the object is a message
 or presence stanza and which of the JIDs from the stanza is needed.
 
-### Updated Code ###
+Updated Code
+~~~~~~~~~~~~
 ```python
   def handleIncomingXMPPMessage(self, event) :
     message = self.addRecipientToMessage(event["body"], event["to"].jid)
