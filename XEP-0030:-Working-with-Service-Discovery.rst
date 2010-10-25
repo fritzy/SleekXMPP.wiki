@@ -170,7 +170,7 @@ def handle_disco_items(self, iq):
 
 Dynamic Responses
 -----------------
-**Note:** The APIs for dynamic responses is still in development. There may
+**Note:** The APIs for dynamic responses are still in development. There may
 be changes before the final 1.0 release.
 
 Using the built-in methods provided by the ``xep_0030`` plugin works for simple
