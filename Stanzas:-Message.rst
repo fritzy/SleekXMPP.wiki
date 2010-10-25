@@ -1,6 +1,8 @@
+Stanzas: Message
+================
+
 Creating a Message Stanza:
 --------------------------
-
 ```python
 msg = sleekxmpp.Message()
 msg['type'] # can be "", "normal", "chat", "headline", "error", "groupchat"
