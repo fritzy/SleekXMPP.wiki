@@ -22,21 +22,22 @@ with ``event_name``.
 
 Events:
 -------
-:``connected``:
+* ``connected``
     **Data:** ``{}``
     **Source:** [[ClientXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/__init__.py]]
 
     Signal that a connection has been made with the XMPP server, but a session
     has not yet been established.
 
-:``changed_status``:
+* ``changed_status``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
 
     Triggered when a presence stanza is received from a JID with a show type
     different than the last presence stanza from the same JID.
 
-:``changed_subscription``:
+
+* ``changed_subscription``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
 
@@ -49,7 +50,7 @@ Events:
     are called. Set these values to ``None`` if you wish to make more complex
     subscription decisions.
 
-:``disco_info``:
+* ``disco_info``
     **Data:** [[DiscoInfo|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     **Source:** [[XEP-0030|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     
@@ -57,7 +58,8 @@ Events:
 
     Triggered whenever a ``disco#info`` result stanza is received.
 
-:``disco_info_request``:
+
+* ``disco_info_request``
     **Data:** [[DiscoInfo|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     **Source:** [[XEP-0030|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     
@@ -67,14 +69,15 @@ Events:
     docs|http://wiki.github.com/fritzy/SleekXMPP/XEP-0030:-Working-with-Service-Discovery]]
     for more information.
 
-:``disco_items``:
+* ``disco_items``
     **Data:** [[DiscoItems|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     **Source:** [[XEP-0030|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     
 
     Triggered whenever a ``disco#items`` result stanza is received.
 
-:``disco_items_request``:
+
+* ``disco_items_request``
     **Data:** [[DiscoItems|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     **Source:** [[XEP-0030|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
 
@@ -84,26 +87,26 @@ Events:
     docs|http://wiki.github.com/fritzy/SleekXMPP/XEP-0030:-Working-with-Service-Discovery]]
     for more information.
 
-:``disconnected``:
+* ``disconnected``
     **Data:** ``{}``
     **Source:** [[ClientXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/__init__.py]]
     
     Signal that the connection with the XMPP server has been lost.
 
-:``failed_auth``:
+* ``failed_auth``
     **Data:** ``{}``
     **Source:** [[ClientXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/__init__.py]],
     
     [[XEP-0078|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0078.py]]
     Signal that the server has rejected the provided login credentials.
 
-:``gmail_notify``:
+* ``gmail_notify``
     **Data:** ``{}``
     **Source:** [[Gmail|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/gmail_notify.py]]
     
     Signal that there are unread emails for the Gmail account associated with the current XMPP account.
 
-:``got_online``:
+* ``got_online``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
@@ -111,110 +114,111 @@ Events:
     offline, and the presence has a show type of '``chat``', '``dnd``', '``away``',
     or '``xa``', then this event is triggered as well.
 
-:``got_offline``:
+* ``got_offline``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     Signal that an unavailable presence stanza has been received from a JID.
 
-:``groupchat_message``:
+* ``groupchat_message``
     **Data:** [[Message|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/message.py]]
     **Source:** [[XEP-0045|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0045.py]]
     
     Triggered whenever a message is received from a multi-user chat room.
 
-:``groupchat_presence``:
+* ``groupchat_presence``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[XEP-0045|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0045.py]]
     
     Triggered whenever a presence stanza is received from a user in a multi-user chat room.
 
-:``message``:
+* ``message``
     **Data:** [[Message|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/message.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     Makes the contents of message stanzas available whenever one is received. Be
     sure to check the message type in order to handle error messages.
 
-:``message_form``:
+
+* ``message_form``
     **Data:** [[Form|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0004.py]]
     **Source:** [[XEP-0004|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0004.py]]
     
     Currently the same as ``message_xform``.
 
-:``message_xform``:
+* ``message_xform``
     **Data:** [[Form|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0004.py]]
     **Source:** [[XEP-0004|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0004.py]]
     
     Triggered whenever a data form is received inside a message.
 
-:``presence_available``:
+* ``presence_available``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``available``' is received.
 
-:``presence_error``:
+* ``presence_error``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``error``' is received.
 
-:``presence_form``:
+* ``presence_form``
     **Data:** [[Form|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0004.py]]
     **Source:** [[XEP-0004|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0004.py]]
     
     This event is present in the XEP-0004 plugin code, but is currently not used.
 
-:``presence_probe``:
+* ``presence_probe``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``probe``' is received.
 
-:``presence_subscribe``:
+* ``presence_subscribe``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``subscribe``' is received.
 
-:``presence_subscribed``:
+* ``presence_subscribed``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``subscribed``' is received.
 
-:``presence_unavailable``:
+* ``presence_unavailable``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``unavailable``' is received.
 
-:``presence_unsubscribe``:
+* ``presence_unsubscribe``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``unsubscribe``' is received.
 
-:``presence_unsubscribed``:
+* ``presence_unsubscribed``
     **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/presence.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     A presence stanza with a type of '``unsubscribed``' is received.
 
-:``roster_update``:
+* ``roster_update``
     **Data:** [[Roster|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/roster.py]]
     **Source:** [[ClientXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/__init__.py]]
     
     An IQ result containing roster entries.
 
-:``sent_presence``:
+* ``sent_presence``
     **Data:** ``{}``
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
     Signal that a presence stanza has been written to the XML stream.
 
-:``session_start``:
+* ``session_start``
     **Data:** ``{}``
     **Source:** 
       [[ClientXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/__init__.py]], 
