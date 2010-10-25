@@ -19,6 +19,6 @@ msg['mucnick'] # return only object that returns the nickname of the user
 **Plugins:** [[HTML-IM|http://github.com/fritzy/SleekXMPP/tree/master/sleekxmpp/stanza/htmlim.py]] 
 [[XEP-0071|http://xmpp.org/extensions/xep-0071.html]]
 
-``msg['html']['html']`` can be cElementTree Element. Will wrap in
+``msg['html']['body']`` can be cElementTree Element. Will wrap in
 ``{http://www.w3.org/1999/xhtml}body`` for you if you don't include it. Returns
 ``{http://www.w3.org/1999/xhtml}body`` Element w/ children.
