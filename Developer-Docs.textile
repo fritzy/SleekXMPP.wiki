@@ -1,5 +1,0 @@
-	<ul>
-		<li>[[Echo Bot Example / Quickstart]]</li>
-		<li>[[Event Handlers]]</li>
-		<li>[[Stanza Objects]]</li>
-	</ul>
