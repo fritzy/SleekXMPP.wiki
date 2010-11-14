@@ -48,9 +48,17 @@ First Steps
 -----------
 Every plugin inherits from the class
 [[base.base_plugin|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plug
-ins/base.py]], and must include a ``plugin_init`` method. Also, plugins must be
-placed in the plugins directory ``sleekxmpp/plugins`` to be loaded.
+ins/base.py]], and must include a ``plugin_init`` method. While the
+plugins distributed with SleekXMPP must be placed in the plugins directory
+``sleekxmpp/plugins`` to be loaded, custom plugins may be loaded from any
+module. To do so, use the following form when registering the plugin:
 
+```python
+self.register_plugin('myplugin', module=mod_containing_my_plugin)
+```
+
+The plugin name must be the same as the plugin's class name.
+ 
 Now, we can open our favorite text editors and create ``xep_0077.py`` in
 ``SleekXMPP/sleekxmpp/plugins``. We want to do some basic house-keeping and
 declare the name and description of the XEP we are implementing. If you
