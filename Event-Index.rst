@@ -132,6 +132,12 @@ Events:
     
     Triggered whenever a presence stanza is received from a user in a multi-user chat room.
 
+* ``groupchat_subject``
+    **Data:** [[Presence|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/message.py]]
+    **Source:** [[XEP-0045|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0045.py]]
+    
+    Triggered whenever the subject of a multi-user chat room is changed, or announced when joining a room.
+
 * ``message``
     **Data:** [[Message|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/message.py]]
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
