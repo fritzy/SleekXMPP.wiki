@@ -336,7 +336,7 @@ class Disco(sleekxmpp.ClientXMPP):
         if self.get in self.items_types:
             print 'Items:'
             for item in self.results['items']:
-                print '  - %s' % str(item)
+                print '  - %s' % item
 
         self.disconnect()
 
