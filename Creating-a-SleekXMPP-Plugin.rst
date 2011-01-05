@@ -185,11 +185,11 @@ class Registration(ElementBase):
 
     def getRegistered(self):
         present = self.xml.find('{%s}registered' % self.namespace)
-        return True if present is not None else False
+        return present is not None
 
     def getRemove(self):
         present = self.xml.find('{%s}remove' % self.namespace)
-        return True if present is not None else False
+        return present is not None
 
     def setRegistered(self, registered):
         if registered:
@@ -554,11 +554,11 @@ class Registration(ElementBase):
 
     def getRegistered(self):
         present = self.xml.find('{%s}registered' % self.namespace)
-        return True if present is not None else False
+        return present is not None
 
     def getRemove(self):
         present = self.xml.find('{%s}remove' % self.namespace)
-        return True if present is not None else False
+        return present is not None
 
     def setRegistered(self, registered):
         if registered:
