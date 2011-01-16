@@ -63,6 +63,8 @@ Events:
     **Data:** [[DiscoInfo|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     **Source:** [[XEP-0030|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     
+    **Note:** In development.
+
     Notice that a ``disco#info`` query has been received and a response
     is needed. The ``xep_0030`` plugin already handles this event, but that
     handler will not run if you register your own handler. See the [[XEP-0030
@@ -73,6 +75,7 @@ Events:
     **Data:** [[DiscoItems|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     **Source:** [[XEP-0030|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     
+    **Note:** In development.
 
     Triggered whenever a ``disco#items`` result stanza is received.
 
@@ -80,6 +83,8 @@ Events:
 * ``disco_items_request``
     **Data:** [[DiscoItems|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
     **Source:** [[XEP-0030|http://github.com/fritzy/SleekXMPP/blob/develop/sleekxmpp/plugins/xep_0030.py]]
+
+    **Note:** In development.
 
     Notice that a ``disco#items`` query has been received and a response
     is needed. The ``xep_0030`` plugin already handles this event, but that
@@ -96,8 +101,8 @@ Events:
 * ``failed_auth``
     **Data:** ``{}``
     **Source:** [[ClientXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/__init__.py]],
-    
-    [[XEP-0078|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0078.py]]
+                [[XEP-0078|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0078.py]]
+
     Signal that the server has rejected the provided login credentials.
 
 * ``gmail_notify``
@@ -144,7 +149,6 @@ Events:
     
     Makes the contents of message stanzas available whenever one is received. Be
     sure to check the message type in order to handle error messages.
-
 
 * ``message_form``
     **Data:** [[Form|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plugins/xep_0004.py]]
@@ -216,13 +220,13 @@ Events:
     **Data:** [[Roster|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/stanza/roster.py]]
     **Source:** [[ClientXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/__init__.py]]
     
-    An IQ result containing roster entries.
+    An IQ result containing roster entries is received.
 
 * ``sent_presence``
     **Data:** ``{}``
     **Source:** [[BaseXMPP|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/basexmpp.py]]
     
-    Signal that a presence stanza has been written to the XML stream.
+    Signal that an initial presence stanza has been written to the XML stream.
 
 * ``session_start``
     **Data:** ``{}``

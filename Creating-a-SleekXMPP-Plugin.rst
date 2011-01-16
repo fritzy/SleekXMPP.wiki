@@ -93,7 +93,7 @@ Interacting with Other Plugins
 ------------------------------
 
 In-band registration is a feature that should be advertised through [[Service
-Discover|http://xmpp.org/extensions/xep-0030.html]]. To do that, we tell the
+Discovery|http://xmpp.org/extensions/xep-0030.html]]. To do that, we tell the
 ``xep_0030`` plugin to add the ``"jabber:iq:register"`` feature. We put this
 call in a method named ``post_init`` which will be called once the plugin has
 been loaded; by doing so we advertise that we can do registrations only after we
