@@ -1,6 +1,8 @@
 XEP-0030: Working with Service Discovery
 ========================================
-**Note:** The following guide is based on the beta1 version of SleekXMPP 1.0, some APIs may change.
+**Note:** The following guide is based on the develop branch version of
+SleekXMPP; some APIs may change. See [[XEP-0030: Betas 1 through 4]] for the
+current state of the XEP-0030 plug-in.
 
 Background
 ----------
@@ -26,358 +28,190 @@ of these node attributes.
 
 Transitioning from Previous Versions
 ------------------------------------
-The new plugin for XEP-0030 is almost entirely backwards compatible with the
-previous plugin. However, the method ``parseInfo()`` is no longer used. The
-``'identities'`` and ``'features'`` keys, or the methods ``getIdentities()``
-and ``getFeatures()``, for the new ``DiscoInfo`` stanza object now provide that
-information.
+The current incarnation of the XEP-0030 plug-in is mostly backwards compatible
+with the version in 1.0beta1 through 1.0beta4. The largest change is that
+handlers for 'disco_info_request' and 'disco_info_request' are no longer needed.
+Also, the method ``add_node()`` is not needed and has been removed (a similar
+method has been added as ``xmpp['xep_0030'].static.add_node``).
+
+From the earlier plug-in in SleekXMPP 0.2.3, the method ``parseInfo()`` is no
+longer used. The ``'identities'`` and ``'features'`` keys, or the methods
+``get_identities()`` and ``get_features()``, for the new ``DiscoInfo`` stanza
+object now provide that information.
 
 Configuring Service Discovery
 -----------------------------
+The design focus for the XEP-0030 plug-in is handling info and items requests
+in a dynamic fashion, allowing for complex policy decisions of who may receive
+information and how much, or use alternate backend storage mechanisms for all
+of the disco data. To do this, each action that the XEP-0030 plug-in performs
+is handed off to what is called a "node handler," which is just a callback
+function. These handlers are arranged in a hierarchy that allows for a single
+handler to manage an entire domain of JIDs (say for a component), while allowing
+other handler functions to override that global behaviour for certain JIDs, or
+even further limited to only certain JID and node combinations.
 
-Creating Nodes
+The Dynamic Handler Hierarchy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* ``global``: (JID is None, node is None)
+
+  Handlers assigned at this level for an action (such as ``add_feature``) provide a global default
+  behaviour when the action is performed.
+
+* ``jid``: (JID assigned, node is None)
+
+  At this level, handlers provide a default behaviour for actions affecting any node owned by the
+  JID in question. This level is most useful for component connections; there is effectively no
+  difference between this and the global level when using a client connection.
+
+* ``node``: (JID assigned, node assigned)
+
+  A handler for this level is responsible for carrying out an action for only one node, and is the
+  most specific handler type available. These types of handlers will be most useful for "special"
+  nodes that require special processing different than others provided by the JID, such as using
+  access control lists, or consolidating data from other nodes.
+
+Default Static Handlers
+~~~~~~~~~~~~~~~~~~~~~~~
+The XEP-0030 plug-in provides a default set of handlers that work using in-memory
+disco stanzas. Each handler simply performs the appropriate lookup or storage
+operation using these stanzas without doing any complex operations such as
+checking an ACL, etc.
+
+You may find it necessary at some point to revert a particular node or JID to
+using the default, static handlers. To do so, use the method ``make_static()``.
+You may also elect to only convert a given set of actions instead.
+
+Creating a Node Handler
+~~~~~~~~~~~~~~~~~~~~~~~
+Every node handler receives three arguments: the JID, the node, and a data
+parameter that will contain the relevant information for carrying out the
+handler's action, typically a dictionary.
+
+The JID will always have a value, defaulting to ``xmpp.boundjid.full`` for
+components or ``xmpp.boundjid.bare`` for clients. The node value may be None or
+a string.
+
+Only handlers for the actions ``get_info`` and ``get_items`` need to have return
+values. For these actions, DiscoInfo or DiscoItems stanzas are exepected as
+output. It is also acceptable for handlers for these actions to generate an
+XMPPError exception when necessary.
+
+Example Node Handler:
++++++++++++++++++++++
+Here is one of the built-in default handlers as an example:
+
+```python
+    def add_identity(self, jid, node, data):
+        """
+        Add a new identity to te JID/node combination.
+
+        The data parameter may provide:
+            category -- The general category to which the agent belongs.
+            itype    -- A more specific designation with the category.
+            name     -- Optional human readable name for this identity.
+            lang     -- Optional standard xml:lang value.
+        """
+        self.add_node(jid, node)
+        self.nodes[(jid, node)]['info'].add_identity(
+                data.get('category', ''),
+                data.get('itype', ''),
+                data.get('name', None),
+                data.get('lang', None))
+```
+
+Adding Identities, Features, and Items
+--------------------------------------
+In order to maintain some backwards compatibility, the methods ``add_identity``,
+``add_feature``, and ``add_item`` do not follow the method signature pattern of
+the other API methods (i.e. jid, node, then other options), but rather retain
+the parameter orders from previous plug-in versions.
+
+Adding an Identity
+~~~~~~~~~~~~~~~~~~
+Adding an identity may be done using either the older positional notation, or
+with keyword parameters. In the positional order, here is how to add an identity
+using the keyword method:
+
+```python
+xmpp['xep_0030'].add_identity(category='client',
+                              itype='bot',
+                              name='Sleek',
+                              node='foo',
+                              jid=xmpp.boundjid.full,
+                              lang='no')
+```
+
+The JID and node values determine which handler will be used to perform the
+``add_identity`` action.
+
+The ``lang`` parameter allows for adding localized versions of identities using
+the ``xml:lang`` attribute.
+
+Adding a Feature
+~~~~~~~~~~~~~~~~
+The position ordering for ``add_feature()`` is to include the feature, then
+specify the node and then the JID. The JID and node values determine which
+handler will be used to perform the ``add_feature`` action.
+
+```python
+xmpp['xep_0030'].add_feature(feature='jabber:x:data',
+                             node='foo',
+                             jid=xmpp.boundjid.full)
+```
+
+Adding an Item
+~~~~~~~~~~~~~~
+The parameters to ``add_item()`` are potentially confusing due to the fact that
+adding an item requires two JID and node combinations: the JID and node of the
+item itself, and the JID and node that will own the item.
+
+```python
+xmpp['xep_0030'].add_item(jid='myitemjid@example.com',
+                          name='An Item!',
+                          node='owner_node',
+                          subnode='item_node',
+                          ijid=xmpp.boundjid.full)
+```
+
+**NOTE**: In this case, the owning JID and node are provided with the
+parameters ``ijid`` and ``node``. 
+
+Peforming Disco Queries
+-----------------------
+The methods ``get_info()`` and ``get_items()`` are used to query remote JIDs
+and their nodes for disco information. Since these methods are wrappers for
+sending Iq stanzas, they also accept all of the parameters of the ``Iq.send()``
+method. The ``get_items()`` method may also accept the boolean parameter
+``iterator``, which when set to ``True`` will return an iterator object using
+the [[XEP-0059|http://xmpp.org/extensions/xep-0059.html]] plug-in.
+
+```python
+    info = self['xep_0030'].get_info(jid='foo@example.com',
+                                     node='bar',
+                                     ifrom='baz@mycomponent.example.com',
+                                     block=True,
+                                     timeout=30)
+
+    items = self['xep_0030'].get_info(jid='foo@example.com',
+                                      node='bar',
+                                      iterator=True)
+```
+
+For more examples on how to use basic disco queries, check the ``disco_browser.py``
+example in the ``examples`` directory.
+
+Local Queries
 ~~~~~~~~~~~~~
-The first step in configuring a disco node is to create one. Doing so can be
-done in two ways. The first is to explicitly create a new node as so:
+In some cases, it may be necessary to query the contents of a node owned by the
+client itself, or one of a component's many JIDs. The same method is used as for
+normal queries, with two differences. First, the parameter ``local=True`` must
+be used. Second, the return value will be a DiscoInfo or DiscoItems stanza, not
+a full Iq stanza.
 
 ```python
-# xmpp is a SleekXMPP object
-xmpp['xep_0030'].add_node('foo')
-```
-
-The new node can then be accessed using:
-
-```python
-# xmpp is a SleekXMPP object
-xmpp['xep_0030'].nodes['foo']
-```
-
-However, nodes can also be created implicitly when adding identities, features, or items. For example, by specifying a node ``foo`` when using the following ``add_feature`` call:
-
-```python
-# xmpp is a SleekXMPP object
-xmpp['xep_0030'].add_feature('some_feature', 'foo')
-# - or -
-xmpp['xep_0030'].add_feature('some_feature', node='foo')
-```
-
-A new node named ``foo`` will be created if necessary, and the feature will be added to it.
-
-Adding Identities
-~~~~~~~~~~~~~~~~~
-Like with creating a node, there are two methods each for adding identities,
-features, and items. The first is to directly interact with the ``DiscoNode``
-object; this approach may be useful if you wish to pass the node object to
-functions, or to assign it to a variable to make your code shorter. The second
-method is to use a convenience method provided by the ``xep_0030`` plugin.
-
-```python
-#xmpp is a SleekXMPP object
-xmpp['xep_0030'].nodes['foo'].addIdentity('category', 'type', 'name')
-# - or -
-xmpp['xep_0030'].add_identity('category', 'type', 'name', node='foo')
-```
-
-Adding Features
-~~~~~~~~~~~~~~~
-```python
-#xmpp is a SleekXMPP object
-xmpp['xep_0030'].nodes['foo'].addFeature('feature')
-# - or -
-xmpp['xep_0030'].add_feature('feature', node='foo')
-```
-
-Adding Items
-~~~~~~~~~~~~
-```python
-#xmpp is a SleekXMPP object
-xmpp['xep_0030'].nodes['foo'].addItem('item_jid', 'item_node', 'name')
-# - or -
-xmpp['xep_0030'].add_item('item_jid', 'name', 'item_node', node='foo')
-```
-
-Default Configuration Behavior
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Once a node has been configured, whenever the agent receives a service discovery
-query, it will attempt to respond with the configured information. However, this
-behavior can be overridden. See the Dynamic Responses section for examples.
-While we have been discussing service discovery in terms of queries to nodes, it
-is possible for queries to be sent to just a plain JID. For that case, SleekXMPP
-reserves a node named ``main`` that is used whenever information is either added
-or requested without specifying a noDe.
-
-Basic Usage
------------
-Creating and configuring nodes is only half of the process of using service
-discovery. The second half is actually retrieving this information from other
-XMPP agents. There are two types of ``iq`` queries that will be used. Both
-use a ``<query />`` element, but the namespaces are different. The first is
-``disco#info`` which is used to find both identities and features. The other is
-``disco#items`` and is used to retrieve items from a node.
-
-Working with ``disco#info``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Sending a ``disco#info`` query to a JID (and one of its nodes) can be done with:
-
-```python
-#xmpp is a SleekXMPP object
-result = xmpp['xep_0030'].getInfo('user@example.com', node='foo')
-```
-
-If the return value is ``False``, then the query has timed out, but it is
-still possible that a response will arrive. Otherwise, the result will be
-an ``<iq />`` stanza object containing a ``disco#info`` response. An event,
-``disco_info``, is also triggered. By listening for this event, responses that
-originally timed out may still be handled.
-
-The ``disco#info`` stanza object provides two methods for extracting identities
-and features. For example, a handler for the ``disco_info`` event may print out
-these values:
-
-```python
-# self.add_event_handler('disco_info', self.handle_disco_info)
-def handle_disco_info(self, iq):
-    info = iq['disco_info']
-    print info.getIdentities()
-    print info.getFeatures()
-```
-
-Working with ``disco#items``
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Like with ``disco#info``, getting a list of items provided by a node can be done using:
-
-```python
-#xmpp is a SleekXMPP object
-result = xmpp['xep_0030'].getItems('user@example.com', node='foo')
-```
-
-The return value will typically be a ``disco#items`` stanza object, but if the
-return value is ``False``, then the response has timed out. When a response is
-received, a ``disco_items`` event will be triggered. By listening for this event
-instead of using the return value of ``getItems``, it is possible to handle
-responses that timed out.
-
-The ``disco#items`` stanza object provides a ``getItems`` method to extract the
-stanza's ``<item />`` entries. A handler for the ``disco_items`` event, for
-example, may print out these values:
-
-```python
-# self.add_event_handler('disco_items', self.handle_disco_items)
-def handle_disco_items(self, iq):
-    items = iq['disco_items']
-    print items.getItems()
-```
-
-Dynamic Responses
------------------
-**Note:** The APIs for dynamic responses are still in development. There may
-be changes before the final 1.0 release.
-
-Using the built-in methods provided by the ``xep_0030`` plugin works for simple
-client agents. However, if you are using a more complex server component that
-uses multiple JIDs or needs to update its disco information from a backend data
-store, then the static node configuration available with the ``xep_0030`` plugin
-simply does not work. What is needed is a dynamic response to disco queries.
-Fortunately, the ``xep_0030`` plugin does provide two events that you can listen
-for to compose your own responses.
-
-The first of these two events is ``disco_info_request``. The ``xep_0030`` plugin
-registers a handler for this event that implements the static node behavior.
-However, that handler only executes if it is the only handler registered for
-``disco_info_request``. That way, it will not interfere with any handlers you
-create. You may still call the ``xep_0030`` handler as long as you include
-``forwarded=True`` in the call. To demonstrate, here is an example of a
-component responding with a special disco response if the query is addressed to
-``special@comp.example.com``, and gives the default response to all others.
-
-```python
-# self.add_event_handler('disco_info_request', self.handle_disco_info_request)
-def handle_disco_info_request(self, iq):
-    query = iq['disco_info']
-    from_jid = iq['from'].bare
-    node = query['node']
-
-    if from_jid == 'special@comp.example.org':
-        # Generate a dynamic response. Could pull identities
-        # and features from a database if needed.
-        iq.reply()
-        iq['disco_info']['node'] = node
-        iq['disco_info'].addFeature('foo')
-        iq['disco_info'].addFeature('bar')
-        iq.send()
-    else:
-        # Fall back to the default behavior. Note the forwarded=True.
-        self['xep_0030'].handle_disco_info(iq, forwarded=True)
-```
-
-The other event is ``disco_items_request``. Once again, the ``xep_0030`` plugin
-already provides a handler that implements basic static functionality and only
-runs if you do not register any other handlers for ``disco_items_request``. As
-an example for responding to this event, here is a code snippet where a special
-response is created for a query from ``special@comp.example.org`` while the
-default response is returned to all other queries.
-
-```python
-# self.add_event_handler('disco_items_request', self.handle_disco_items_request)
-def handle_disco_items_request(self, iq):
-    query = iq['disco_items']
-    from_jid = iq['from'].bare
-    node = query['node']
-
-    if from_jid == 'special@comp.example.org':
-        # Generate a dynamic response. Could pull items
-        # from a database if needed.
-        iq.reply()
-        iq['disco_items']['node'] = node
-        iq['disco_items'].addItem(self.xmpp.fulljid, 'foo', 'An Item')
-        iq.send()
-    else:
-        # Fall back to the default behavior. Note the forwarded=True.
-        self['xep_0030'].handle_disco_items(iq, forwarded=True)
-```
-
-The final component of dynamic service discovery is to set the JID a component
-uses to send disco queries. A ``dfrom`` parameter is accepted by ``getInfo`` and
-``getItems`` for this purpose. They both accept either a string JID or a JID
-object and use that as the ``from`` value of the ``<iq />`` response stanza.
-
-```python
-# xmpp is a SleekXMPP object
-xmpp['xep_0030'].getInfo('user@example.org', 'foo', dfrom='custom@comp.localhost')
-xmpp['xep_0030'].getItems('user@example.org', 'foo', dfrom='custom@comp.localhost')
-```
-
-Example Disco Browser
----------------------
-It can be difficult to verify that an agent is setting the appropriate
-identities and features. While several instant messaging clients such as Psi
-and Pidgin include a service discovery browser, they do not show all of the
-information obtained. To make testing easier, here is a simple script that will
-query a JID for its information and print out the results. Keep in mind that
-this is not a fully robust program and is just meant for quick testing. Have fun
-testing and debugging your XEP-0030 enabled programs!
-
-```python
-#!/usr/bin/env python_browser
-#
-# Example usage: ./disco.py items sleek@conference.jabber.org
-#
-
-import sys
-import time
-import logging
-import getpass
-import sleekxmpp
-from optparse import OptionParser
-
-
-class Disco(sleekxmpp.ClientXMPP):
-    
-    def __init__(self, jid, password, target, target_node='main', get=''):
-        sleekxmpp.ClientXMPP.__init__(self, jid, password)
-        self.add_event_handler("session_start", self.start)
-        self.add_event_handler("disco_info", self.disco_info)
-        self.add_event_handler("disco_items", self.disco_items)
-
-        self.get = get
-        self.target = target
-        self.target_node = target_node
-        self.results = {'identities': None,
-                        'features': None,
-                        'items': None}
-
-        # Values for self.get to control which disco entities are reported
-        self.info_types = ['', 'all', 'info', 'identities', 'features']
-        self.identity_types = ['', 'all', 'info', 'identities']
-        self.feature_types = ['', 'all', 'info', 'features']
-        self.items_types = ['', 'all', 'items']
-
-    def start(self, event):
-        self.getRoster()
-        self.sendPresence()
-        if self.get in self.info_types:
-            self['xep_0030'].getInfo(self.target, node=self.target_node)
-        elif self.get in self.items_types:
-            self['xep_0030'].getItems(self.target, node=self.target_node)
-        else:
-            logging.error("Invalid disco request type.")
-            self.disconnect()
-        
-    def disco_info(self, iq):
-        self.results['identities'] = iq['disco_info'].getIdentities()
-        self.results['features'] = iq['disco_info'].getFeatures()
-        if self.get in self.items_types:
-            self['xep_0030'].getItems(self.target, node=self.target_node)
-        else:
-            self.print_results()
-
-    def disco_items(self, iq):
-        self.results['items'] = iq['disco_items'].getItems()
-        self.print_results()
-
-    def print_results(self):
-        header = 'XMPP Service Discovery: %s' % self.target
-        print header
-        print '-' * len(header)
-        if self.target_node != '':
-            print 'Node: %s' % self.target_node
-            print '-' * len(header)
-
-        if self.get in self.identity_types:
-            print 'Identities:'
-            for identity in self.results['identities']:
-                print '  - ', identity
-
-        if self.get in self.feature_types:
-            print 'Features:'
-            for feature in self.results['features']:
-                print '  - %s' % feature
-
-        if self.get in self.items_types:
-            print 'Items:'
-            for item in self.results['items']:
-                print '  - %s' % item
-
-        self.disconnect()
-
-if __name__ == '__main__':
-    optp = OptionParser()
-    optp.usage = "Usage: %prog [options] info|items|identities|features <jid> [<node>]"
-    optp.version = '%%prog 0.1'
-
-    optp.add_option('-q','--quiet', help='set logging to ERROR', 
-                    action='store_const', 
-                    dest='loglevel', 
-                    const=logging.ERROR, 
-                    default=logging.ERROR)
-    optp.add_option('-d','--debug', help='set logging to DEBUG', 
-                    action='store_const', 
-                    dest='loglevel', 
-                    const=logging.DEBUG, 
-                    default=logging.ERROR)
-    optp.add_option('-v','--verbose', help='set logging to COMM', 
-                    action='store_const', 
-                    dest='loglevel', 
-                    const=5, 
-                    default=logging.ERROR)
-    opts,args = optp.parse_args()
-    
-    logging.basicConfig(level=opts.loglevel, format='%(levelname)-8s %(message)s')
-            
-    if len(args) < 2:
-        optp.print_help()
-        exit()
-
-    if len(args) == 2:
-        args = (args[0], args[1], '')
-
-    username = raw_input("Username: ")
-    password = getpass.getpass("Password: ")
-
-    xmpp = Disco(username, password, args[1], args[2], args[0])
-    xmpp.registerPlugin('xep_0030') 
-    if xmpp.connect():
-        xmpp.process(threaded=False)
-    else:
-        print("Unable to connect.")
+    info = self['xep_0030'].get_info(node='foo', local=True)
+    items = self['xep_0030'].get_items(jid='somejid@mycomponent.example.com',
+                                       node='bar', 
+                                       local=True)
 ```
