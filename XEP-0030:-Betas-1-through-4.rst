@@ -1,5 +1,5 @@
-XEP-0030: Working with Service Discovery (Applies to Betas 1 - 4 only)
-======================================================================
+XEP-0030: Working with Service Discovery (Deprecated: Applies to Betas 1 - 4 only)
+==================================================================================
 **Note:** The following guide is based on the beta1 version of SleekXMPP 1.0, some APIs may change.
 
 Background
