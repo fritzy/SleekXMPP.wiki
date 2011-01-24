@@ -27,8 +27,8 @@ Developer Documentation
 * [[Stanzas: Message]]
 * [[Stanzas: Presence]]
 
-How do I...?
-~~~~~~~~~~~~
+How do I...
+~~~~~~~~~~~
 
 * [[Manually Manage the Roster and Subscriptions?|Roster Management]]
 * [[Create a New Plugin?|Creating a SleekXMPP Plugin]]
