@@ -219,5 +219,3 @@ def subscribed(self, presence):
     # Send a new presence update to the subscriber.
     self.send_presence(pto=presence['from'])
 ```
-
-P

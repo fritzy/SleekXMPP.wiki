@@ -22,12 +22,10 @@ Developer Documentation
 -----------------------
 
 * [[Event Index]]
-
 * [[Event Handlers]]
-
 * [[Stanza Objects]]
-    - [[Stanzas: Message]]
-    - [[Stanzas: Presence]]
+  - [[Stanzas: Message]]
+  - [[Stanzas: Presence]]
 
 How do I...?
 ~~~~~~~~~~~~
