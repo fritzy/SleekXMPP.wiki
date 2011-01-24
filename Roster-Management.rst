@@ -109,9 +109,9 @@ If your program will be accepting subscriptions instead of initiating them,
 reverse the send and receive steps above.
 
 Sending and replying to a presence subscription can be done using
-``xmpp.sendPresence`` or ``xmpp.sendPresenceSubscription``. In both cases, the
+``xmpp.send_presence`` or ``xmpp.send_presence_subscription``. In both cases, the
 ``ptype`` keyword parameter must be set. If adding a ``nick`` element to the
-subscription request is desired, ``xmpp.sendPresenceSubscription`` must be used.
+subscription request is desired, ``xmpp.send_presence_subscription`` must be used.
 
 ```python
 # Where xmpp is a SleekXMPP object
@@ -132,6 +132,8 @@ The value ``xmpp.auto_authorize`` controls how the agent responds to a
 sent. If ``False``, then an ``'unsubscribed'`` response will be sent to decline
 the subscription. Setting ``xmpp.auto_authorize`` to ``None`` will disable
 automatic management.
+
+**NOTE:** By default, ``xmpp.auto_authorize`` is set to ``True``.
 
 The value ``xmpp.auto_subscribe`` is used when ``xmpp.auto_authorize`` is set to
 ``True``. If ``xmpp.auto_subscribe`` is ``True`` then a ``'subscribe'`` request
