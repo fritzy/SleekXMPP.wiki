@@ -19,16 +19,18 @@ transition docs.
 **Google Discussion Group:** [[sleekxmpp-discussion|http://groups.google.com/group/sleekxmpp-discussion?pli=1]]
 
 Developer Documentation
-=======================
+-----------------------
 
 * [[Event Index]]
+
 * [[Event Handlers]]
+
 * [[Stanza Objects]]
     - [[Stanzas: Message]]
     - [[Stanzas: Presence]]
 
 How do I...?
-------------
+~~~~~~~~~~~~
 
 * [[Manually Manage the Roster and Subscriptions?|Roster Management]]
 * [[Create a New Plugin?|Creating a SleekXMPP Plugin]]
