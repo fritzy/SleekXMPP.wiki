@@ -14,8 +14,22 @@ Tronçon|http://el-tramo.be/]] ) for all of the code examples. As SleekXMPP's AP
 major revisions since 0.2.1 as featured in the book, please read the [[XMPP: The Definitive Guide]]
 transition docs.
 
-Please read the [[Developer Docs]].
-
 **Chat:** Join [[sleek@conference.jabber.org]].
 
 **Google Discussion Group:** [[sleekxmpp-discussion|http://groups.google.com/group/sleekxmpp-discussion?pli=1]]
+
+Developer Documentation
+=======================
+
+* [[Event Index]]
+* [[Event Handlers]]
+* [[Stanza Objects]]
+    - [[Stanzas: Message]]
+    - [[Stanzas: Presence]]
+
+How do I...?
+------------
+
+* [[Manually Manage the Roster and Subscriptions?|Roster Management]]
+* [[Create a New Plugin?|Creating a SleekXMPP Plugin]]
+* [[Use the XEP-0030 Plugin?|XEP-0030: Working with Service Discovery]]

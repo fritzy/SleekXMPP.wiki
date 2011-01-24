@@ -46,6 +46,21 @@ the local roster is:
     A list of groups that ``user@server`` has been placed into for ease of use
     and organization.
 
+* ``self.roster['user@server']['presence']``
+    A dictionary of all of the connected resources associated with the given
+    bare JID, keyed by the resource identifier. Each of these dictionaries will
+    contain the keys ``show``, ``status``, and ``priority`` which will contain
+    the associated information from the last presence stanza received from the
+    particular connection. As an exmample, for the agent ``user@server/foo`` the
+    roster entry will look like so:
+```python
+    self.roster['user@server']['presence']['foo'] = {
+        'show': 'dnd',
+        'status': 'Working on docs for SleekXMPP',
+        'priority': '1'
+    }
+```
+
 Updating an Entry
 -----------------
 Updating a roster item can be done at any time, but is usually done after a
@@ -53,7 +68,7 @@ subscription has been established.
 
 ```python
 # Where self is a ClientXMPP object
-self.rosterUpdate('romeo@montague.lit', name='Romeo', groups=['Montagues'])
+self.update_roster('romeo@montague.lit', name='Romeo', groups=['Montagues'])
 ```
 
 The subscription type can be set as well using the ``subscription`` keyword
@@ -73,7 +88,136 @@ roster requests.
 
 ```python
 # Where self is a ClientXMPP object
-self.delRosterItem('rosaline@capulet.lit')
+self.del_roster_item('rosaline@capulet.lit')
 # -or-
-self.updateRoster('rosaline@capulet.lit', subscription='remove')
+self.update_roster('rosaline@capulet.lit', subscription='remove')
 ```
+
+Subscription Management
+-----------------------
+Adding or removing a subscription is typically a four-step process:
+
+1. Send a presence stanza with type ``'subscribe'`` or ``'unsubscribe'``
+
+2. Receive a presence stanza of type ``'subscribed'`` or ``'unsubscribed'``
+
+3. Receive a presence stanza of type ``'subscribe'`` or ``'unsubscribe'``
+
+4. Send a presence stanza of type ``'subscribed'`` or ``'unsubscribed'``
+
+If your program will be accepting subscriptions instead of initiating them,
+reverse the send and receive steps above.
+
+Sending and replying to a presence subscription can be done using
+``xmpp.sendPresence`` or ``xmpp.sendPresenceSubscription``. In both cases, the
+``ptype`` keyword parameter must be set. If adding a ``nick`` element to the
+subscription request is desired, ``xmpp.sendPresenceSubscription`` must be used.
+
+```python
+# Where xmpp is a SleekXMPP object
+xmpp.send_presence(pto='user@example.com', ptype='subscribe')
+# -or-
+xmpp.send_presence_subscription(pto='user@example.com', 
+                                ptype='subscribe', 
+                                pnick='Sleek')
+```
+
+Automatic Subscription Management
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+SleekXMPP already provides basic subscription management, but the automatic
+handling is to either accept or reject all subscription requests.
+
+The value ``xmpp.auto_authorize`` controls how the agent responds to a
+``'subscribe'`` request. If ``True``, then a ``'subscribed'`` response will be
+sent. If ``False``, then an ``'unsubscribed'`` response will be sent to decline
+the subscription. Setting ``xmpp.auto_authorize`` to ``None`` will disable
+automatic management.
+
+The value ``xmpp.auto_subscribe`` is used when ``xmpp.auto_authorize`` is set to
+``True``. If ``xmpp.auto_subscribe`` is ``True`` then a ``'subscribe'`` request
+will be sent after accepting a subscription request.
+
+* Accept and create bidirectional subscription requests:
+```python
+xmpp.auto_authorize = True
+xmpp.auto_subscribe = True
+```
+
+* Accept only one-directional subscription requests:
+```python
+xmpp.auto_authorize = True
+xmpp.auto_subscribe = False
+```
+
+* Decline all subscription requests:
+```python
+xmpp.auto_authorize = False
+```
+
+* Use a custom subscription policy:
+```python
+xmpp.auto_authorize = None
+```
+
+Custom Subscription Management
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+To create custom subscription management, the events ``'presence_subscribe'``,
+``'presence_subscribed'``, ``'presence_unsubscribe'``, and
+``'presence_unsubscribed'`` must be listened for by event handlers.
+
+**Note:** If your application will both send and receive subscription requests,
+you will need to keep a roster data structure that knows the status of all
+pending requests (the ClientXMPP implementation has such a roster object, but
+ComponentXMPP does not). Otherwise, you can create an infinite loop of two
+bots subscribing to the other's presence. If you only test with a human-facing
+client, most client programs will detect that situation and stop the cycle
+without reporting an error to you.
+
+As an example, here is a sample snippet for custom subscription handling.
+However, note that if you are using a server component, it is a good idea
+to also set the ``pfrom`` parameter when sending presence subscriptions.
+Doing so allows you to support different subscription states for different
+JIDs for the component, such as ``user1@component.example.com`` and
+``user2@component.example.com``.
+
+```python
+# Where self is a SleekXMPP object, and self.backend is some arbitrary
+# object that you create depending on the needs of your application.
+
+# self.add_event_handler('presence_subscribe', self.subscribe)
+# self.add_event_handler('presence_subscribed', self.subscribed)
+# The unsubscribe and unsubscribed handlers will be similar.
+
+# If a component is being used, be sure to set the pfrom parameter
+# when sending presences if you are using multiple JIDs for the component, 
+# such as user1@component.example.com and user2@component.example.com.
+
+def subscribe(self, presence):
+    # If the subscription request is rejected.
+    if not self.backend.allow_subscription(presence['from']):
+        self.send_presence(pto=presence['from'], 
+                           ptype='unsubscribed')
+        return
+     
+    # If the subscription request is accepted.
+    self.send_presence(pto=presence['from'],
+                       ptype='subscribed')
+
+    # Save the fact that a subscription has been accepted, somehow. Here
+    # we use a backend object that has a roster.
+    self.backend.roster.subscribe(presence['from'])
+
+    # If a bi-directional subscription does not exist, create one.
+    if not self.backend.roster.sub_from(presence['from']):
+        self.send_presence(pto=presence['from'],
+                           ptype='subscribe')
+
+def subscribed(self, presence):
+    # Store the new subscription state, somehow. Here we use a backend object.
+    self.backend.roster.subscribed(presence['from'])
+
+    # Send a new presence update to the subscriber.
+    self.send_presence(pto=presence['from'])
+```
+
+P
