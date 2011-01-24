@@ -73,9 +73,9 @@ This is a minimal implementation of XEP-0077 to serve
 as a tutorial for creating SleekXMPP plugins.
 """
 
-from . import base
+from sleekxmpp.plugins.base import base_plugin
 
-class xep_0077(base.base_plugin):
+class xep_0077(base_plugin):
     """
     XEP-0077 In-Band Registration
     """
@@ -111,8 +111,8 @@ does not automatically load plugin dependencies for you.
 
 ```python
     def post_init(self):
-        base.base_plugin.post_init(self)
-        self.xmpp.plugin['xep-0030'].add_feature("jabber:iq:register")
+        base_plugin.post_init(self)
+        self.xmpp['xep-0030'].add_feature("jabber:iq:register")
 ```
 
 Creating Custom Stanza Objects
@@ -173,8 +173,8 @@ behaviour:
     and ``delElem``. See the note above about naming conventions.
 
 ```python
-from .. xmlstream.stanzabase import ElementBase, ET, JID
-from .. stanza.iq import Iq
+from sleekxmpp.xmlstream import ElementBase, ET, JID, register_stanza_plugin
+from sleekxmpp import Iq
 
 class Registration(ElementBase):
     namespace = 'jabber:iq:register'
@@ -226,7 +226,7 @@ an XML fragment that can identify our stanza type. We can add this handler
 registration to our ``plugin_init`` method.
 
 Also, we need to associate our ``Registration`` class with IQ stanzas;
-that requires the use of the ``registerStanzaPlugin`` function (in
+that requires the use of the ``register_stanza_plugin`` function (in
 ``sleekxmpp.xmlstream.stanzabase``) which takes the class of a parent stanza
 type followed by the substanza type. In our case, the parent stanza is an IQ
 stanza, and the substanza is our registration query.
@@ -243,7 +243,7 @@ handler function to process registration requests.
           Callback('In-Band Registration',
             MatchXPath('{%s}iq/{jabber:iq:register}query' % self.xmpp.default_ns),
             self.__handleRegistration))
-        self.xmpp.stanzaPlugin(Iq, Registration)
+        register_stanza_plugin(Iq, Registration)
 ```
 
 Handling Incoming Stanzas and Triggering Events
@@ -534,11 +534,11 @@ This is a minimal implementation of XEP-0077 to serve
 as a tutorial for creating SleekXMPP plugins.
 """
 
-from . import base
-from .. xmlstream.handler.callback import Callback
-from .. xmlstream.matcher.xpath import MatchXPath
-from .. xmlstream.stanzabase import ElementBase, ET, JID
-from .. stanza.iq import Iq
+from sleekxmpp.plugins.base import base_plugin
+from sleekxmpp.xmlstream.handler.callback import Callback
+from sleekxmpp.xmlstream.matcher.xpath import MatchXPath
+from sleekxmpp.xmlstream import ElementBase, ET, JID, register_stanza_plugin
+from sleekxmpp import Iq
 import copy
 
 
@@ -616,11 +616,11 @@ class xep_0077(base.base_plugin):
             Callback('In-Band Registration',
                      MatchXPath('{%s}iq/{jabber:iq:register}query' % self.xmpp.default_ns),
                      self.__handleRegistration))
-        self.xmpp.stanzaPlugin(Iq, Registration)
+        register_stanza_plugin(Iq, Registration)
 
     def post_init(self):
-        base.base_plugin.post_init(self)
-        self.xmpp.plugin['xep-0030'].add_feature("jabber:iq:register")
+        base_plugin.post_init(self)
+        self.xmpp['xep-0030'].add_feature("jabber:iq:register")
 
     def __handleRegistration(self, iq):
         if iq['type'] == 'get':
