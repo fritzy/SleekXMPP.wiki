@@ -169,10 +169,10 @@ To create custom subscription management, the events ``'presence_subscribe'``,
 
 **Note:** If your application will both send and receive subscription requests,
 you will need to keep a roster data structure that knows the status of all
-pending requests (the ClientXMPP implementation has such a roster object;
-the ComponentXMPP does not unless you use the experimental roster branch).
-Otherwise, you can create an infinite loop of two bots subscribing to the
-other's presence. If you only test with a human-facing client, most client
+pending requests (the ClientXMPP implementation has such a roster object; the
+ComponentXMPP implementation does not unless you use the experimental roster
+branch). Otherwise, you can create an infinite loop of two bots subscribing to
+the other's presence. If you only test with a human-facing client, most client
 programs will detect that situation and stop the cycle without reporting an
 error to you.
 
