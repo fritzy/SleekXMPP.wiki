@@ -99,20 +99,20 @@ call in a method named ``post_init`` which will be called once the plugin has
 been loaded; by doing so we advertise that we can do registrations only after we
 finish activating the plugin.
 
-The ``post_init`` method needs to call ``base.base_plugin.post_init(self)``
+The ``post_init`` method needs to call ``base_plugin.post_init(self)``
 which will mark that ``post_init`` has been called for the plugin. Once the
 SleekXMPP object begins processing, ``post_init`` will be called on any plugins
 that have not already run ``post_init``. This allows you to register plugins and
 their dependencies without needing to worry about the order in which you do so.
 
 **Note:** by adding this call we have introduced a dependency on the XEP-0030
-plugin. Be sure to register ``'xep-0030'`` as well as ``'xep-0077'``. SleekXMPP
+plugin. Be sure to register ``'xep_0030'`` as well as ``'xep_0077'``. SleekXMPP
 does not automatically load plugin dependencies for you.
 
 ```python
     def post_init(self):
         base_plugin.post_init(self)
-        self.xmpp['xep-0030'].add_feature("jabber:iq:register")
+        self.xmpp['xep_0030'].add_feature("jabber:iq:register")
 ```
 
 Creating Custom Stanza Objects
@@ -600,7 +600,7 @@ class UserStore(object):
     def unregister(self, jid):
         del self.users[jid]
 
-class xep_0077(base.base_plugin):
+class xep_0077(base_plugin):
     """
     XEP-0077 In-Band Registration
     """
@@ -620,7 +620,7 @@ class xep_0077(base.base_plugin):
 
     def post_init(self):
         base_plugin.post_init(self)
-        self.xmpp['xep-0030'].add_feature("jabber:iq:register")
+        self.xmpp['xep_0030'].add_feature("jabber:iq:register")
 
     def __handleRegistration(self, iq):
         if iq['type'] == 'get':
