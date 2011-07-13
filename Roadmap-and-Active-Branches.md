@@ -9,6 +9,10 @@ In addition, these features are desired for inclusion in 1.0, but might be left 
 * Finish cleaning up the major plugins, such as XEP-0060.
 * Add handling for xml:lang attributes for multi-language support.
 
+1.1
+
+* github.com/dwd/suelta integration giving us better md5, scram, etc.
+
 ## Active Branches
 * `develop` - Contains what will be the next release of SleekXMPP.
 * `roster` - Upgraded roster that works with components and external data storage.
