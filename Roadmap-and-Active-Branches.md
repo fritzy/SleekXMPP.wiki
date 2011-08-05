@@ -11,7 +11,7 @@ In addition, these features are desired for inclusion in 1.0, but might be left 
 
 1.1
 
-* github.com/dwd/suelta integration giving us better md5, scram, etc.
+* [[1.1-Plan]]
 
 ## Active Branches
 * `develop` - Contains what will be the next release of SleekXMPP.
