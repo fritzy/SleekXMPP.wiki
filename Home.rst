@@ -21,6 +21,7 @@ transition docs.
 Developer Documentation
 -----------------------
 
+* [[FAQ]]
 * [[Roadmap and Active Branches]]
 * [[Event Index]]
 * [[Event Handlers]]
