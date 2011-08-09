@@ -29,6 +29,8 @@ Developer Documentation
 * [[Stanzas: Message]]
 * [[Stanzas: Presence]]
 
+If the topic you need isn't clear or documented, please note it on the [[Documentation Requests]] page, or join the chat room above and ask. We're focusing on the documentation for 1.0 now, and we want to be sure to address the common issues people have faced.
+
 How do I...
 ~~~~~~~~~~~
 
