@@ -6,3 +6,5 @@ A list of documentation areas that need to be addressed in the 1.0 docs:
 * Document/trace how the SASL integration works
 * Make examples into mini-tutorials
 * Create a SleekXMPP Boilerplate explanation
+* Using the scheduler
+* Using stream handlers/matchers
