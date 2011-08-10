@@ -3,3 +3,4 @@ A list of documentation areas that need to be addressed in the 1.0 docs:
 * process(threaded=True)
 * how does Sleek use threads
 * OpenFire and SSL version setting
+* Document/trace how the SASL integration works
