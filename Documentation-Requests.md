@@ -8,3 +8,4 @@ A list of documentation areas that need to be addressed in the 1.0 docs:
 * Create a SleekXMPP Boilerplate explanation
 * Using the scheduler
 * Using stream handlers/matchers
+* How to create/use Iq stanzas
