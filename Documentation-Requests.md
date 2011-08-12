@@ -11,3 +11,4 @@ A list of documentation areas that need to be addressed in the 1.0 docs:
 * How to create/use Iq stanzas
 * How to use the new roster
 * How to work with IQ exceptions
+* Adding new stream features
