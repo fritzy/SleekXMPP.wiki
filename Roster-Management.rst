@@ -14,22 +14,29 @@ those cases, manual management is needed.
 **Note:** See [[Stanzas: Presence|http://wiki.github.com/fritzy/SleekXMPP/stanzas-presence]]
 for more information on adding and removing subscriptions.
 
+If you are using SleekXMPP Beta6.1 or below, see [[Roster Management Pre RC1]].
+
 The Roster
 ----------
 SleekXMPP builds and maintains a local roster based on roster items pushed
-by the XMPP server. Getting an initial copy of the roster is done using
-``self.getRoster()`` (where ``self`` is a ClientXMPP object),
-and can then later be accessed with ``self.roster``. The structure for
-the local roster is:
+by the XMPP server. For clients, getting an initial copy of the roster is done using
+``self.get_roster()`` (where ``self`` is a ClientXMPP object),
+and can then later be accessed with ``self.client_roster``.
 
-* ``self.roster['user@server']``
-    The complete record for the subscription to ``'user@server'``.
+Components may also have a roster, but it is up to the component to manage it, not the server. A component's
+roster can be accessed with ``self.roster``. The difference for components is that the component may be
+using multiple JIDs, each of which may have its own set of subscriptions. Thus ``self.roster`` is a collection
+of rosters for individual JIDs. For example, ``self.roster[self.boundjid.bare]`` is the roster for the JID
+that was used to connect to the server. Clients use the same implementation, and ``self.client_roster`` is
+just a shortcut to ``self.roster[self.boundjid.bare]``.
 
-* ``self.roster['user@server']['name']``
+The structure for an individual roster item (for ``OWNER_JID``'s roster) is:
+
+* ``self.roster[OWNER_JID]['user@server']['name']`` (or ``self.client_roster['user@server']['name']``)
     The alias assigned to the roster entry to make it easier to identify the owner
-    of the JID. For example, the name of the person using the subscribed JID.</td>
+    of the JID. For example, the name of the person using the subscribed JID.
 
-* ``self.roster['user@server']['subscription']``
+* ``self.roster[OWNER_JID]['user@server']['subscription']`` (or ``self.client_roster['user@server']]['subscription']``)
     The subscription type defines the directions in which presence updates are
     broadcast. If the subscription type is ``'to'``, then the SleekXMPP agent
     will receive presence updates from ``user@server``, but ``user@server`` will
@@ -42,24 +49,21 @@ the local roster is:
     **Note:** If you are using the roster for deciding on message broadcasting
     recipients, be sure to ignore entries with a subscription type of ``'none'``.
 
-* ``self.roster['user@server']['groups']``
+* ``self.roster[OWNER_JID]['user@server']['groups']`` (or ``self.client_roster['user@server']['groups']``)
     A list of groups that ``user@server`` has been placed into for ease of use
     and organization.
 
-* ``self.roster['user@server']['presence']``
+* ``self.roster[OWNER_JID]['user@server'].resources`` (or ``self.client_roster['user@server'].resources``)
     A dictionary of all of the connected resources associated with the given
     bare JID, keyed by the resource identifier. Each of these dictionaries will
     contain the keys ``show``, ``status``, and ``priority`` which will contain
     the associated information from the last presence stanza received from the
-    particular connection. As an exmample, for the agent ``user@server/foo`` the
-    roster entry will look like so:
-```python
-    self.roster['user@server']['presence']['foo'] = {
-        'show': 'dnd',
-        'status': 'Working on docs for SleekXMPP',
-        'priority': '1'
-    }
-```
+    particular connection. 
+
+
+See the inline documentation for ``sleekxmpp.roster`` for more information. You can also persist the
+roster using an external database; see ``sleekxmpp.roster.item`` for details. As an example, here
+is a plugin for hooking the roster to Redis: [Redis Roster](https://github.com/legastero/SleekRedis/blob/master/redis_roster.py).
 
 Updating an Entry
 -----------------
