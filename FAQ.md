@@ -1,3 +1,8 @@
+### Q: Why can't I connect to Google Talk? ###
+A: Google does not host their XMPP servers on gmail.com, but rather on talk.google.com. Thus you need to either install the dnspython library in order to perform the necessary DNS SRV queries, or manually specify that you are connecting to talk.google.com by using:
+
+    xmpp.connect(('talk.google.com', 5222))
+
 ### Q: I'm using Openfire, and I can't connect! Why is your library broken? ###
 A: After creating your ClientXMPP instance (in this example,"xmpp"), set xmpp.ssl_version = ssl.PROTOCOL_SSLv3
 
