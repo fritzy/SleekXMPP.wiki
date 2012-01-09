@@ -180,7 +180,9 @@ the ``'presence_probe'`` event, as so:
 
 ```python
 # Where self is a SleekXMPP object:
-# self.add_event_handler('presence_probe', handle_probe)
+# def __init__(self, ...):
+#     ...
+#     self.add_event_handler('presence_probe', self.handle_probe)
 
 def handle_probe(self, presence):
     sender = presence['from']
