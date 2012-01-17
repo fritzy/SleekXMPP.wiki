@@ -1,6 +1,8 @@
 SleekXMPP
 =========
 
+**Also see: [[http://sleekxmpp.com]]**
+
 SleekXMPP is a flexible XMPP client/component/server library for Python 2.6+ and 3+
 focused on flexibility, ease of use, and every XMPP extension (XEP) as a plugin. [[Nathan
 Fritz|http://andyet.net/team/nathan]], the primary author, is a full-time XMPP and messaging
