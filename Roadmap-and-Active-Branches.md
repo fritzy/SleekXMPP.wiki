@@ -12,7 +12,7 @@ Required:
 * [XEP-0237 Roster Versioning](http://xmpp.org/extensions/xep-0237.html) (In ``develop`` branch now)
     - XEP-0237 has been obsoleted by RFC 6121, so this will be included in SleekXMPP's core roster implementation instead of as a XEP plugin.
 * [XEP-0054 vcard-temp](http://xmpp.org/extensions/xep-0054.html)
-* [XEP-184 Message Delivery Receipts](http://xmpp.org/extensions/xep-0184.html) (Preliminary version in ``develop`` branch now)
+* [XEP-184 Message Delivery Receipts](http://xmpp.org/extensions/xep-0184.html) (in ``develop`` branch now)
 * Audit to make sure plugins and core reports supported features to Service Discovery.
 * Multi-User Chat plugin polish
 * <del>Merge macdiesel's XEP-0047 In-Band File Transfer plugin</del> (An alternative implementation of XEP-0047 has been added to the ``develop`` branch instead)
