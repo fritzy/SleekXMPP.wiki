@@ -8,7 +8,7 @@ Required:
     - Note that PEP can be used already with the existing plugins for XEPs 30, 115, and 60. This plugin is just for convenience.
     - The `develop` branch now also includes XEP-0080, XEP-0107, XEP-0108, XEP-0118, and XEP-0172.
 * [XEP-0115 Entity Capabilities](http://xmpp.org/extensions/xep-0115.html) (In ``develop`` branch now)
-* [XEP-0198 Stream Management](http://xmpp.org/extensions/xep-0198.html)
+* [XEP-0198 Stream Management](http://xmpp.org/extensions/xep-0198.html) (Preliminary support in ``develop`` branch now)
 * [XEP-0237 Roster Versioning](http://xmpp.org/extensions/xep-0237.html) (In ``develop`` branch now)
     - XEP-0237 has been obsoleted by RFC 6121, so this will be included in SleekXMPP's core roster implementation instead of as a XEP plugin.
 * [XEP-0054 vcard-temp](http://xmpp.org/extensions/xep-0054.html)
