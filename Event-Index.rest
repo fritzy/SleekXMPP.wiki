@@ -8,6 +8,8 @@ cases, the data object is a message or presence stanza object. Some events do
 not provide any additional data beyond the default value, which is an empty
 dictionary.
 
+More recent list of events available on [[official documentation site|http://sleekxmpp.com/event_index.html]]
+
 Listening for Events:
 ---------------------
 To add a custom event handler, use the following:
