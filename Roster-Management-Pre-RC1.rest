@@ -11,7 +11,7 @@ automatically when presence subscribe or unsubscribe requests are received and
 accepted. However, roster entries may be placed into groups or even removed. In
 those cases, manual management is needed.
 
-**Note:** See [[Stanzas: Presence|http://wiki.github.com/fritzy/SleekXMPP/stanzas-presence]]
+**Note:** See [[Stanzas: Presence|http://github.com/fritzy/SleekXMPP/wiki/Stanzas:-Presence]]
 for more information on adding and removing subscriptions.
 
 The Roster
