@@ -9,10 +9,10 @@ extensions, there is no reason you can't create your own plugin to implement
 your own custom XMPP-based protocol.
 
 This guide will help walk you through the steps to
-implement a rudimentary version of [[XEP-0077 In-band
-Registration|http://xmpp.org/extensions/xep-0077.html]]. In-band registration
-was implemented in example 14-6 (page 223) of [[XMPP: The Definitive
-Guide|http://oreilly.com/catalog/9780596521271]] because there was no SleekXMPP
+implement a rudimentary version of [XEP-0077 In-band
+Registration](http://xmpp.org/extensions/xep-0077.html). In-band registration
+was implemented in example 14-6 (page 223) of [XMPP: The Definitive
+Guide](http://oreilly.com/catalog/9780596521271) because there was no SleekXMPP
 plugin for XEP-0077 at the time of writing. We will partially fix that issue
 here by turning the example implementation from *XMPP: The Definitive Guide*
 into a plugin. Again, note that this will not a complete implementation, and a
@@ -47,8 +47,8 @@ Obviously, handling that situation in an automated fashion is not very feasible.
 First Steps
 -----------
 Every plugin inherits from the class
-[[base.base_plugin|http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plug
-ins/base.py]], and must include a ``plugin_init`` method. While the
+[base.base_plugin](http://github.com/fritzy/SleekXMPP/blob/master/sleekxmpp/plug
+ins/base.py), and must include a ``plugin_init`` method. While the
 plugins distributed with SleekXMPP must be placed in the plugins directory
 ``sleekxmpp/plugins`` to be loaded, custom plugins may be loaded from any
 module. To do so, use the following form when registering the plugin:
@@ -92,8 +92,8 @@ Now that we have a basic plugin, we need to edit
 Interacting with Other Plugins
 ------------------------------
 
-In-band registration is a feature that should be advertised through [[Service
-Discovery|http://xmpp.org/extensions/xep-0030.html]]. To do that, we tell the
+In-band registration is a feature that should be advertised through [Service
+Discovery](http://xmpp.org/extensions/xep-0030.html). To do that, we tell the
 ``xep_0030`` plugin to add the ``"jabber:iq:register"`` feature. We put this
 call in a method named ``post_init`` which will be called once the plugin has
 been loaded; by doing so we advertise that we can do registrations only after we
@@ -130,8 +130,8 @@ flag is sent when an already registered user attempts to register, along with
 their registration data. The ``remove`` flag is a request to unregister a user's
 account.
 
-Adding additional [[fields specified in
-XEP-0077|http://xmpp.org/extensions/xep-0077.html#registrar-formtypes-register]]
+Adding additional [fields specified in
+XEP-0077](http://xmpp.org/extensions/xep-0077.html#registrar-formtypes-register)
 will not be difficult and is left as an exercise for the reader.
 
 Our ``Registration`` class needs to start with a few descriptions of its
@@ -311,8 +311,8 @@ XEP-0077.
 </iq>
 ```
 
-Cases 1 and 2: Registration Requests
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Cases 1 and 2: Registration Requests
+
 Responding to registration requests depends on if the requesting user already
 has an account. If there is an account, the response should include the
 ``registered`` flag and the user's current registration information. Otherwise,
@@ -365,15 +365,13 @@ method ``setForm`` which will take the names of the fields we wish to include.
 Note how we are able to access our ``Registration`` stanza object with
 ``iq['register']``.
 
-A User Backend
-++++++++++++++
-You might have noticed the reference to ``self.backend``, which is an object
+**A User Backend**: You might have noticed the reference to ``self.backend``, which is an object
 that abstracts away storing and retrieving user information. Since it is not
 much more than a dictionary, we will leave the implementation details to the
 final, full source code example.
 
-Case 3: Unregister an Account
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Case 3: Unregister an Account
+
 The next simplest case to consider is responding to a request to remove
 an account. If we receive a ``remove`` flag, we instruct the backend to
 remove the user's account. Since your application may need to know about
@@ -396,8 +394,8 @@ how to respond to that event.
                 return
 ```
 
-Case 4: Incomplete Registration
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Case 4: Incomplete Registration
+
 For the next case we need to check the user's registration to ensure it has all
 of the fields we wanted. The simple option that we will use is to loop over the
 field names and check each one; however, this means that all fields we send to
@@ -441,8 +439,8 @@ to the IQ reply.
         iq.send()
 ```
 
-Cases 5 and 6: Conflicting and Successful Registration
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+#### Cases 5 and 6: Conflicting and Successful Registration
+
 We are down to the final decision on if we have a successful registration. We
 send the user's data to the backend with the ``self.backend.register`` method.
 If it returns ``True``, then registration has been successful. Otherwise,
